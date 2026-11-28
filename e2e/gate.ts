@@ -283,7 +283,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── The four RFC known-answer checks, computed on mount ──────────────────
   await expect(page.locator('.kat-badge')).toHaveClass(/\bok\b/);
-  await expect(page.locator('.kat-badge')).toContainText('reproduce the RFC 9382 and RFC 9383 test vectors bit-for-bit');
+  await expect(page.locator('.kat-badge')).toContainText('Four values match the RFC examples');
 
   // ── Both handshakes have already run and agreed ──────────────────────────
   await expect(page.locator('.goodday-col')).toHaveCount(2);
@@ -871,6 +871,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // The 1100ms "copied" flash — the only state a hex chip paints --ok-text.
   const chip = page.locator('.goodday .hex').first();
   const chipText = (await chip.textContent()) ?? '';
+  await page.context().grantPermissions(['clipboard-write']);
   await chip.click();
   // The tick is drawn by CSS now (see src/ui/dom.ts), so the element's TEXT
   // is just the word; the chip still paints --ok-text in this state.

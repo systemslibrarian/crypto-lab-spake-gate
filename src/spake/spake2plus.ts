@@ -5,8 +5,8 @@
 //   w1  — a "prover half" only the client keeps.
 // The server also stores L = w1·P (a public point), NOT w1 itself.
 //
-// The live handshake looks identical to SPAKE2 from the wire. The difference is
-// what the server database holds: (w0, L). With those you can VERIFY a login but
+// The two protocols use different transcripts and key schedules.
+// This server stores the registration record (w0, L). With those you can VERIFY a login but
 // you cannot IMPERSONATE the client, because you'd need w1 — and L only lets you
 // check a guess, forcing an OFFLINE DICTIONARY ATTACK on the password.
 

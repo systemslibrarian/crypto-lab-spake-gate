@@ -49,26 +49,27 @@ export function hexChip(hex: string, label?: string): HTMLElement {
   })
   chip.textContent = shown
   let resetTimer: ReturnType<typeof setTimeout> | undefined
-  chip.addEventListener('click', () => {
-    const restore = () => {
+  let attempt = 0
+  chip.addEventListener('click', async () => {
+    const current = ++attempt
+    clearTimeout(resetTimer)
+    let copied = false
+    try {
+      await navigator.clipboard.writeText(hex)
+      copied = true
+    } catch {
+      // Clipboard access can be absent, blocked by permissions, or rejected.
+    }
+    if (current !== attempt) return
+    const message = copied ? 'copied' : 'copy unavailable'
+    chip.textContent = message
+    chip.setAttribute('aria-label', `${message}: ${label ? label + ', ' : ''}${hex}`)
+    chip.classList.toggle('copied', copied)
+    resetTimer = setTimeout(() => {
       chip.textContent = shown
       chip.setAttribute('aria-label', `${shown}: copy ${label ? label + ', ' : ''}${hex}`)
       chip.classList.remove('copied')
-    }
-    const ok = () => {
-      // The confirmation word replaces the visible value, so the name moves
-      // with it; the tick is drawn from CSS so it is not DOM text.
-      chip.textContent = 'copied'
-      chip.setAttribute('aria-label', `copied: ${label ? label + ', ' : ''}${hex}`)
-      chip.classList.add('copied')
-      if (resetTimer) clearTimeout(resetTimer)
-      resetTimer = setTimeout(restore, 1100)
-    }
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(hex).then(ok).catch(() => {})
-    } else {
-      ok()
-    }
+    }, 1100)
   })
   return chip
 }

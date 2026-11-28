@@ -1,14 +1,6 @@
-// THE CORE "AHA" (from the brief): on a good day, balanced and augmented look
-// IDENTICAL from the outside — same handshake shape, both succeed, both derive a
-// working session key. An eavesdropper cannot tell which protocol is running or
-// learn the password. The difference is only in what the server wrote down, and
-// that difference stays invisible until the database leaks (next section).
-//
-// This runs BOTH real handshakes on the same password so the sameness is shown,
-// not asserted. Expert detail (full transcript + key schedule) is behind a
-// <details> so the newcomer path stays clean.
+// Compare two honest exchanges using the same password and fresh randomness.
 
-import { el, hexChip, shortHex } from './dom.ts'
+import { el, hexChip } from './dom.ts'
 import { spake2Run } from '../spake/spake2.ts'
 import { spake2PlusRun } from '../spake/spake2plus.ts'
 import {
@@ -44,7 +36,7 @@ function wireRow(label: string, bytes: Uint8Array, hint: string): HTMLElement {
 function agreeVerdict(agree: boolean, text: string): HTMLElement {
   return el('div', { class: `agree ${agree ? 'ok' : 'bad'}` }, [
     el('span', { class: 'agree-icon', 'aria-hidden': 'true', text: agree ? '✓' : '✗' }),
-    el('span', { text }),
+    el('span', { text: agree ? text : 'The peers derived different points. Key agreement failed.' }),
   ])
 }
 
@@ -112,7 +104,8 @@ export function buildGoodDayPanel(): HTMLElement {
         el('div', { class: 'wire' }, [
           wireRow('client → server (pA)', encodePoint(r2.pA), 'masked DH share: x·P + w·M'),
           wireRow('server → client (pB)', encodePoint(r2.pB), 'masked DH share: y·P + w·N'),
-          wireRow('confirmation MAC (cA)', r2.confirmA, 'proves the client derived the key'),
+          wireRow('client confirmation (cA)', r2.confirmA, 'computed with the client confirmation key'),
+          wireRow('server confirmation (cB)', r2.confirmB, 'computed with the server confirmation key'),
         ]),
         agreeVerdict(eq(r2.K, r2.Kverifier), 'Both sides derived the same shared point K.'),
         el('div', { class: 'sess-key' }, [
@@ -133,7 +126,8 @@ export function buildGoodDayPanel(): HTMLElement {
         el('div', { class: 'wire' }, [
           wireRow('client → server (shareP)', encodePoint(r3.shareP), 'masked DH share: x·P + w0·M'),
           wireRow('server → client (shareV)', encodePoint(r3.shareV), 'masked DH share: y·P + w0·N'),
-          wireRow('confirmation MAC (confirmP)', r3.confirmP, 'proves knowledge of w0 and w1'),
+          wireRow('server confirmation (confirmV)', r3.confirmV, 'the client checks this before sending confirmP'),
+          wireRow('client confirmation (confirmP)', r3.confirmP, 'the server checks this to complete confirmation'),
         ]),
         agreeVerdict(
           eq(r3.Zprover, r3.Zverifier) && eq(r3.Vprover, r3.Vverifier),
@@ -154,13 +148,9 @@ export function buildGoodDayPanel(): HTMLElement {
 
     takeaway.textContent = ''
     takeaway.append(
-      el('span', { class: 'takeaway-tag', text: 'WHAT AN EAVESDROPPER SEES' }),
+      el('span', { class: 'takeaway-tag', text: 'COMPARE THE EXCHANGES' }),
       el('p', {
-        html:
-          `Same shape both times: two curve points (65 bytes each: <code>${shortHex(bytesToHex(encodePoint(r2.pA)))}</code> vs <code>${shortHex(bytesToHex(encodePoint(r3.shareP)))}</code>) and a 32-byte confirmation MAC. ` +
-          'Both handshakes succeed; both sides agree on a key. Nothing on the wire reveals which protocol ran, or the password. ' +
-          'The two session keys differ because they’re different protocols — but that’s internal. ' +
-          'The <strong>only externally meaningful difference is what each server wrote down</strong> — and that stays invisible until the database leaks.',
+        text: `Each exchange has two 65-byte shares and two 32-byte confirmation MACs in this profile. The session key stays with the participants. SPAKE2 produces a ${r2.Ke.length}-byte Ke and SPAKE2+ produces a ${r3.Kshared.length}-byte K_shared. Run again to see the values change while the lengths stay the same.`,
       }),
     )
   }

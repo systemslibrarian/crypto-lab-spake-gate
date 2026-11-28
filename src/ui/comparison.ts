@@ -25,7 +25,7 @@ const COLS: Col[] = [
       'Total. w is the client. Instant, permanent impersonation with no cracking.',
     compromiseClass: 'is-bad',
     registration: 'Symmetric — server ends up holding the same secret the client uses.',
-    authentication: 'One round trip: masked shares + a key-confirmation MAC.',
+    authentication: 'Two masked shares and a confirmation from each participant.',
   },
   {
     name: 'SPAKE2+',
@@ -35,7 +35,7 @@ const COLS: Col[] = [
       'Survivable. No direct impersonation — the attacker is forced into an offline dictionary attack, which a strong password defeats.',
     compromiseClass: 'is-mid',
     registration: 'Asymmetric — the client keeps w1; the server never sees it.',
-    authentication: 'Same wire shape as SPAKE2, plus the augmentation element V from L.',
+    authentication: 'Two masked shares and a confirmation from each participant. Both compute V locally for the transcript.',
   },
   {
     name: 'OPAQUE',

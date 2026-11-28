@@ -11,7 +11,7 @@ A **PAKE** (Password-Authenticated Key Exchange) turns a shared password into a 
 - **SPAKE2** is a *balanced* PAKE: both parties hold the same secret scalar `w` (derived from the password). The server stores `w`.
 - **SPAKE2+** is an *augmented* PAKE: registration splits the password into `w0` and `w1`. The client keeps both; the server stores only `w0` and the point `L = w1·P`. That record can *verify* a login but cannot *perform* one.
 
-On a good day the two are indistinguishable — same handshake, same session key. The difference only appears when the server's database leaks:
+With the same password, the two participants in each exchange agree on their own session key. In the lab's SHA-256 profiles, SPAKE2 produces a 16-byte Ke and SPAKE2+ produces a 32-byte K_shared. Their server records also differ:
 
 - Steal a **SPAKE2** database → you have `w`, and `w` is everything the client uses on this service. You **are** the client, permanently, with **no cracking**. (The plaintext password isn't directly exposed — `w` is a PBKDF2 image — so reuse on *other* sites still needs an offline crack; but impersonation *here* needs none.)
 - Steal a **SPAKE2+** database → you have `(w0, L)`. You cannot impersonate the client without `w1`, so you are **forced into an offline dictionary attack** on the password. A weak password falls; a strong one holds.

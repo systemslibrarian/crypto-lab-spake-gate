@@ -47,7 +47,7 @@ const intro = el('section', { id: 'intro', class: 'card intro-card', 'aria-label
     }),
   ]),
   el('p', {
-    text: 'A balanced PAKE (SPAKE2) assumes both sides know the password. An augmented PAKE (SPAKE2+) is asymmetric: only the client knows the full password; the server keeps a verifier that can check a login but not perform one. On a good day the two look identical — same handshake, same session key. The difference only shows up on the worst day: when the server’s database leaks.',
+    text: 'A balanced PAKE (SPAKE2) assumes both sides know the password. An augmented PAKE (SPAKE2+) is asymmetric: only the client knows the full password; the server keeps a verifier that can check a login but not perform one. In each honest exchange the two participants agree on one key. Compare the SPAKE2 key with the SPAKE2+ key below: the selected profiles derive different lengths and values.',
   }),
   el('div', { class: 'jargon' }, [
     jargon('Balanced', 'Both parties hold the same secret (here, the scalar w). SPAKE2 is balanced.'),
@@ -79,8 +79,8 @@ scoping.append(buildKatPanel())
 // section builders
 const goodday = section(
   'goodday',
-  'A good day: the two look identical',
-  'Register one password on a balanced server and an augmented one, then run an honest login on each. Same handshake shape, both succeed — the difference is invisible from the outside.',
+  'An honest login with each protocol',
+  'Register one password on a balanced server and an augmented one, then run an honest login on each. Compare the two shares, both confirmations and the session key in each column.',
 )
 goodday.body.append(buildGoodDayPanel())
 

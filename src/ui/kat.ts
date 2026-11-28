@@ -86,7 +86,7 @@ export function buildKatPanel(): HTMLElement {
     el('span', { class: 'kat-badge-icon', 'aria-hidden': 'true', text: allOk ? '✓' : '✗' }),
     el('span', {
       text: allOk
-        ? 'Verified live in your browser: this page’s SPAKE2 and SPAKE2+ reproduce the RFC 9382 and RFC 9383 test vectors bit-for-bit.'
+        ? 'Four values match the RFC examples: one public share and one confirmation MAC for each protocol.'
         : 'A known-answer check did not match — the crypto is not behaving as specified.',
     }),
   ])
