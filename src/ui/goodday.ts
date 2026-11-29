@@ -44,8 +44,9 @@ function transcriptDetails(summary: string, tt: Uint8Array, schedule: [string, U
   return el('details', { class: 'expert-details' }, [
     el('summary', { text: summary }),
     el('div', { class: 'expert-body' }, [
+      el('p', { text: 'This teaching view reconstructs participant-local key derivation and includes shared and password-derived inputs. The wire shares and confirmation messages are listed separately above.' }),
       el('div', { class: 'expert-field' }, [
-        el('span', { class: 'expert-label', text: `Transcript TT (${tt.length} bytes, length-prefixed, 8-byte little-endian framing)` }),
+        el('span', { class: 'expert-label', text: `Private key-derivation transcript TT (${tt.length} bytes, 8-byte little-endian length prefixes)` }),
         el('div', {
           class: 'tt-dump',
           role: 'region',
@@ -101,6 +102,7 @@ export function buildGoodDayPanel(): HTMLElement {
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2 · balanced' }),
         el('p', { class: 'goodday-sub', text: 'Both sides hold w.' }),
+        el('p', { class: 'goodday-sub', text: 'Wire messages shown in this profile' }),
         el('div', { class: 'wire' }, [
           wireRow('client → server (pA)', encodePoint(r2.pA), 'masked DH share: x·P + w·M'),
           wireRow('server → client (pB)', encodePoint(r2.pB), 'masked DH share: y·P + w·N'),
@@ -123,6 +125,7 @@ export function buildGoodDayPanel(): HTMLElement {
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2+ · augmented' }),
         el('p', { class: 'goodday-sub', text: 'Client holds w0 & w1; server holds w0 & L.' }),
+        el('p', { class: 'goodday-sub', text: 'Wire messages shown in this profile' }),
         el('div', { class: 'wire' }, [
           wireRow('client → server (shareP)', encodePoint(r3.shareP), 'masked DH share: x·P + w0·M'),
           wireRow('server → client (shareV)', encodePoint(r3.shareV), 'masked DH share: y·P + w0·N'),

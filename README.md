@@ -23,14 +23,18 @@ The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256 (the elliptic-cu
 ## Exhibits
 
 1. **The M / N mask, stepped** — the headline mechanism. Watch a real Diffie–Hellman share `X = x·P` get blinded to `pA = X + w·M`, see the *observer's view* (a uniformly random point that leaks nothing), then watch the peer subtract `w·M` back off and both sides land on the same key `K` (compared byte-for-byte).
-2. **Why M and N are nothing-up-my-sleeve** — the two fixed constants, their derivation seeds, and the exact requirement: nobody may know the discrete log of `M` or `N` with respect to the base point `P` (no scalar `m*` with `M = m*·P`, no `n*` with `N = n*·P`). RFC 9382 §7 puts it as "the generation methods specified in this document are designed to eliminate concerns related to knowing discrete logs of M and N."
+2. **Why M and N are nothing-up-my-sleeve** — the published P-256 points and the RFC SHA-256 candidate-decoding procedure. The browser checks point validity. Both protocols use the points in their shares, and only SPAKE2+ includes M and N as fields in TT. RFC 9383 §3.3 explicitly allows the adversary to know the discrete logarithm of N under its proof assumptions.
 3. **Steal the database** — register one password on a balanced server and an augmented one, steal both, and see what the thief can do. The **cryptographic result** and the **security verdict** are shown as two independent indicators: a forged-but-accepted login reads as **ALARM**, not green. Includes a **real offline dictionary attack** you run against the stolen SPAKE2+ record — it succeeds on `password123` and fails on a strong passphrase.
 4. **SPAKE2 vs SPAKE2+ vs OPAQUE** — a three-way table of what each server stores, what breaks on compromise, and how registration differs.
-5. **You already run this: Matter / Thread** — SPAKE2+ is what commissions your smart-home devices; the QR code is the password.
+5. **Where SPAKE2+ appears in Matter commissioning** — PASE uses a setup passcode extracted from the QR payload or manual pairing code. Those formats carry additional commissioning fields.
+
+The honest-login panel lists the wire shares and confirmation messages. Its expert
+view reconstructs the participant-local key-derivation transcript TT, which contains
+shared and password-derived values and is kept by the participants.
 
 ## When to Use It
 
-- **Use SPAKE2+** when a server authenticates users by password and you want a database leak to force offline work rather than hand over impersonation — e.g. device commissioning (Matter/Thread), or any augmented login where you cannot assume the server is never breached.
+- **Use SPAKE2+** when a server authenticates users by password and you want a database leak to force offline work rather than hand over impersonation — e.g. Matter PASE or an augmented login where you cannot assume the server is never breached.
 - **Use SPAKE2** only when both endpoints legitimately share the secret and neither is a persistent, breachable store of many users' passwords (e.g. a symmetric pairing between two devices you control).
 - **Do NOT use SPAKE2** as a server-side password-authentication scheme for many users. A single database leak is total account takeover with no cracking step. This is the failure the demo exists to show.
 - **Do NOT treat any PAKE as a substitute for a strong password.** Augmented PAKEs force offline attacks; they do not survive guessable passwords.
@@ -43,14 +47,14 @@ Type a password, steal both databases, and run the offline attack. Everything ru
 
 ## What Can Go Wrong
 
-- **Trapdoored M/N.** If anyone knew the discrete log of M or N with respect to the base point P (a scalar `m*` with `M = m*·P`), a malicious server or man-in-the-middle could convert its single online guess per session into an unlimited *offline* dictionary attack. This is why M and N are fixed, seed-derived by hash-to-curve, and public — so no such discrete log is known to anyone.
+- **Parameter provenance.** Compare the public generation procedure in [RFC 9382 Appendix A](https://www.rfc-editor.org/rfc/rfc9382.html#appendix-A) and [RFC 9383 Appendix B](https://www.rfc-editor.org/rfc/rfc9383.html#appendix-B). Point membership checks establish that the values lie on the curve. The proof assumptions depend on the protocol profile.
 - **Weak passwords.** Against a stolen SPAKE2+ record, a dictionary word is recovered in milliseconds. The augmented record only raises the cost from *zero* (SPAKE2) to *one offline guess per candidate* (SPAKE2+).
 - **Low KDF cost.** This demo uses a deliberately low PBKDF2 iteration count so the attack is visible in a tab. Real deployments use a per-record salt and far more iterations, slowing the attacker — but not changing which side can be impersonated.
 - **Balanced storage of many users' `w`.** Using SPAKE2 as a server login scheme means the database *is* the set of every user's credential.
 
 ## Real-World Usage
 
-- **Matter / Thread** commissioning uses SPAKE2+ (PASE) with the printed setup code as the password.
+- **Matter** uses SPAKE2+ in PASE with the setup passcode carried in the onboarding payload. Thread can carry Matter traffic and has its own network-commissioning procedure. See [Matter Core 1.3](https://csa-iot.org/wp-content/uploads/2024/05/matter-1-3-core-specification.pdf), §§4.14 and 5.1.
 - **SPAKE2** is used in some symmetric device-pairing and Kerberos-adjacent contexts where both sides share the secret.
 - **OPAQUE** (RFC 9807) is the OPRF-based augmented aPAKE for password logins where the server should never see the password at all — see the sibling demo.
 

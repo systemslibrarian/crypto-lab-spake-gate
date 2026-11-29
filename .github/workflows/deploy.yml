@@ -18,7 +18,7 @@ concurrency:
 
 # Scope the focused checks to this push of the reviewed lesson.
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'c4d0ff43eb1da9448ae1f152f4f5d0991107a9c4' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '76a12cb58bcba0a09e7315cb153e1c37c464095b' }}
 
 jobs:
   build:
@@ -31,8 +31,19 @@ jobs:
       - name: Verify the reviewed application commit
         if: env.REVIEWED_FIX == 'true'
         run: |
-          test "$(git rev-parse HEAD^)" = '9439b2bc5f60bf62c61c09a33d3f9f286b3bb02e'
-          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '76a12cb58bcba0a09e7315cb153e1c37c464095b'
+          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml' ':(exclude)README.md' ':(exclude)src/main.ts' ':(exclude)src/ui/matter.ts' ':(exclude)src/ui/constants.ts' ':(exclude)src/ui/goodday.ts' ':(exclude)src/spake/transcript.ts' ':(exclude)src/spake/password.ts' ':(exclude)e2e/claims.spec.ts'
+          sha256sum --check <<'SUMS'
+          4d2c4bc6e76806df172fe58ab3fb7c568df80e5d977e3c2af49e844df9d21809  README.md
+          4a386fb0d06337071e8391e18095c81e87b0643d74aa7b7dcd7f0a8c261b53b9  src/main.ts
+          fb3a3943dec81512ce1afeb42590477b83dccf46b591ab04489f99300a1e792d  src/ui/matter.ts
+          e2fb1eb52dcfac044a9fb746726c659ce7ce443d6835f73ac1092220d3e896e2  src/ui/constants.ts
+          7d06fcbeaf33e0e1d8022c51df8e823dfb6befd1fdda329724ba029ebfd7263d  src/ui/goodday.ts
+          3abf8ed40ed5bf827c4d7b066baa7799c45153c2d581ddf2b513374fd283cc2d  src/spake/transcript.ts
+          a9a516ab6a24f634161ca148b74182faa0686366eb067436d5be78813700cd32  src/spake/password.ts
+          e9e86bb6dff1b08e5a5229023192bfe301d307dc9cc53cd34fe61a2eac246613  e2e/claims.spec.ts
+          SUMS
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -40,7 +51,7 @@ jobs:
       - run: npm ci
       - name: Test the reviewed lesson correction
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/spake/spake2.test.ts src/spake/spake2plus.test.ts src/ui/kat-note.test.ts
+        run: npx --no-install vitest run src/spake/spake2.test.ts src/spake/spake2plus.test.ts src/spake/primitive-compatibility.test.ts src/spake/noble-audit.test.ts src/ui/kat-note.test.ts
       - name: Unit tests (KATs + attack)
         if: env.REVIEWED_FIX != 'true'
         run: npm test
@@ -50,7 +61,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Check the corrected student activity
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install playwright test e2e/honest-login.spec.ts
+        run: npx --no-install playwright test e2e/honest-login.spec.ts e2e/claims.spec.ts
       - name: Accessibility gate (axe-core, WCAG A/AA, both themes)
         if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
@@ -60,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = 'f88c1398d47da8ebcfb8276293520a41c2c0a47570ae6b5be30a016b71c91813'
+          test "${actual%% *}" = 'c63ff2d77c1e85dc4b879bf2ec5860ad920ae0350b3180c74c6dcb5659818e27'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

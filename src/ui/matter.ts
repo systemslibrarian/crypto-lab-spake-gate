@@ -1,9 +1,4 @@
-// Where you already run SPAKE2+ without knowing it: Matter / Thread.
-//
-// When you commission a smart-home device, the QR code / 11-digit setup code IS
-// the password. The device and your controller run SPAKE2+ to agree on a session
-// key over the local network — augmented, so a leak of the device's stored
-// record does not hand over impersonation for free.
+// Matter onboarding codes carry the setup passcode used in PASE.
 
 import { el } from './dom.ts'
 
@@ -14,17 +9,21 @@ export function buildMatterPanel(): HTMLElement {
         el('div', { class: 'qr-face' }, [
           el('span', { class: 'qr-emoji', text: '🔳' }),
         ]),
-        el('span', { class: 'qr-cap', text: 'setup code = password' }),
+        el('span', { class: 'qr-cap', text: 'onboarding code carries the passcode' }),
       ]),
       el('div', { class: 'matter-text' }, [
         el('p', {
-          text: 'SPAKE2+ is not just a spec exercise — it is what your smart-home gear runs at commissioning. In Matter (and Thread-based Matter devices), the printed QR code or 11-digit manual pairing code is the password that seeds SPAKE2+.',
+          text: 'The Matter commissioner extracts the setup passcode from the QR payload or manual pairing code. These onboarding formats also encode commissioning data, such as a discriminator. The setup passcode is the password input to SPAKE2+ in Matter’s Passcode-Authenticated Session Establishment (PASE).',
         }),
         el('ul', { class: 'matter-list', role: 'list' }, [
-          el('li', { role: 'listitem', text: 'The device stores a SPAKE2+ verifier (w0, L) — derived from the setup code with PBKDF2.' }),
-          el('li', { role: 'listitem', text: 'Your phone/hub, holding the code, runs the client side and proves knowledge of w1.' }),
-          el('li', { role: 'listitem', text: 'Augmentation matters here: a device you physically hand off cannot leak an impersonation-ready password.' }),
+          el('li', { role: 'listitem', text: 'The device uses a SPAKE2+ verifier (w0, L) derived from the passcode via PBKDF2 and group arithmetic.' }),
+          el('li', { role: 'listitem', text: 'The commissioner uses the passcode to derive the prover inputs. The peers use confirmations before accepting the session.' }),
+          el('li', { role: 'listitem', text: 'Matter can use Thread for connectivity. PASE is part of Matter application commissioning. Thread network commissioning is a separate procedure.' }),
         ]),
+        el('a', {
+          href: 'https://csa-iot.org/wp-content/uploads/2024/05/matter-1-3-core-specification.pdf',
+          text: 'Matter Core 1.3, §§4.14.1 and 5.1',
+        }),
       ]),
     ]),
     el('p', {}, [

@@ -8,7 +8,7 @@
 // grind against.
 //
 // HONEST SCOPING: the iteration count here is deliberately LOW so the offline
-// attack visibly runs in a browser tab. Production Matter/Thread uses PBKDF2
+// attack visibly runs in a browser tab. Matter PASE uses PBKDF2
 // with 1,000–100,000 iterations and a per-record salt. A low count makes the
 // dictionary attack faster for BOTH the demo and a real attacker — it does not
 // change what is being taught (which side can crack, and that it must).

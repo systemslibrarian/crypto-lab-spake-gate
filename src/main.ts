@@ -94,7 +94,7 @@ mask.body.append(buildMaskAnimation())
 const constants = section(
   'constants',
   'Why M and N are nothing-up-my-sleeve',
-  'The mask uses two fixed public points. Security depends on nobody knowing their discrete logs. Here they are, and here is the exact requirement.',
+  'The mask uses two fixed public points. Compare their origin, what the page validates, and how the two protocol profiles use them.',
 )
 constants.body.append(buildConstantsPanel())
 
@@ -114,8 +114,8 @@ comparison.body.append(buildComparison())
 
 const matter = section(
   'matter',
-  'You already run this: Matter / Thread',
-  'SPAKE2+ is what commissions your smart-home devices. The QR code is the password.',
+  'Where SPAKE2+ appears in Matter commissioning',
+  'Matter’s PASE step uses the setup passcode carried in an onboarding code.',
 )
 matter.body.append(buildMatterPanel())
 
