@@ -102,7 +102,7 @@ export function buildGoodDayPanel(): HTMLElement {
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2 · balanced' }),
         el('p', { class: 'goodday-sub', text: 'Both sides hold w.' }),
-        el('p', { class: 'goodday-sub', text: 'Wire messages shown in this profile' }),
+        el('p', { class: 'goodday-sub', text: 'Computed messages in RFC wire order' }),
         el('div', { class: 'wire' }, [
           wireRow('client → server (pA)', encodePoint(r2.pA), 'masked DH share: x·P + w·M'),
           wireRow('server → client (pB)', encodePoint(r2.pB), 'masked DH share: y·P + w·N'),
@@ -125,12 +125,12 @@ export function buildGoodDayPanel(): HTMLElement {
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2+ · augmented' }),
         el('p', { class: 'goodday-sub', text: 'Client holds w0 & w1; server holds w0 & L.' }),
-        el('p', { class: 'goodday-sub', text: 'Wire messages shown in this profile' }),
+        el('p', { class: 'goodday-sub', text: 'Computed messages in RFC wire order' }),
         el('div', { class: 'wire' }, [
           wireRow('client → server (shareP)', encodePoint(r3.shareP), 'masked DH share: x·P + w0·M'),
           wireRow('server → client (shareV)', encodePoint(r3.shareV), 'masked DH share: y·P + w0·N'),
-          wireRow('server confirmation (confirmV)', r3.confirmV, 'the client checks this before sending confirmP'),
-          wireRow('client confirmation (confirmP)', r3.confirmP, 'the server checks this to complete confirmation'),
+          wireRow('server confirmation (confirmV)', r3.confirmV, 'in the protocol, the client verifies this before sending confirmP'),
+          wireRow('client confirmation (confirmP)', r3.confirmP, 'in the protocol, the server verifies this to complete confirmation'),
         ]),
         agreeVerdict(
           eq(r3.Zprover, r3.Zverifier) && eq(r3.Vprover, r3.Vverifier),
@@ -161,6 +161,10 @@ export function buildGoodDayPanel(): HTMLElement {
   runBtn.addEventListener('click', render)
   render()
 
-  root.append(runBtn, columns, takeaway)
+  const scope = el('p', {
+    class: 'goodday-sub',
+    text: 'This panel compares the peers’ group elements and computes the confirmation MACs. It does not send or verify a received MAC. In both protocols, each peer must verify the other peer’s confirmation before treating the exchange as complete.',
+  })
+  root.append(scope, runBtn, columns, takeaway)
   return root
 }

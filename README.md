@@ -28,7 +28,10 @@ The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256 (the elliptic-cu
 4. **SPAKE2 vs SPAKE2+ vs OPAQUE** — a three-way table of what each server stores, what breaks on compromise, and how registration differs.
 5. **Where SPAKE2+ appears in Matter commissioning** — PASE uses a setup passcode extracted from the QR payload or manual pairing code. Those formats carry additional commissioning fields.
 
-The honest-login panel lists the wire shares and confirmation messages. Its expert
+The honest-login panel compares the peers’ group elements and lists the computed
+wire shares and confirmation MACs. A protocol peer must verify the received MAC
+before treating the exchange as complete. The panel runs both sides locally and
+does not check a received MAC. Its expert
 view reconstructs the participant-local key-derivation transcript TT, which contains
 shared and password-derived values and is kept by the participants.
 

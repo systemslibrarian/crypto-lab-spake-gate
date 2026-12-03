@@ -1,26 +1,43 @@
 import { expect, test } from '@playwright/test'
-import { createHash, hkdfSync } from 'node:crypto'
+import { createHash, createHmac, hkdfSync } from 'node:crypto'
+import AxeBuilder from '@axe-core/playwright'
 
 test('two honest exchanges derive their own keys from fresh transcripts', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./#goodday')
   const columns = page.locator('.goodday-col')
+  await expect(page.locator('.goodday')).toContainText('does not send or verify a received MAC')
+  await expect(page.locator('.goodday')).toContainText('each peer must verify the other peer’s confirmation')
+  const bytes = (value: string | null) => Buffer.from(value!.split('\n')[0], 'hex')
   const prior: string[] = []
   for (let round = 0; round < 2; round++) {
     for (const index of [0, 1]) {
       const col = columns.nth(index)
       await expect(col.locator('.wire-size')).toHaveText(['65 bytes', '65 bytes', '32 bytes', '32 bytes'])
-      const transcript = await col.locator('.tt-dump code').textContent()
-      const digest = createHash('sha256').update(Buffer.from(transcript!, 'hex')).digest()
+      const transcript = bytes(await col.locator('.tt-dump code').textContent())
+      const digest = createHash('sha256').update(transcript).digest()
       const expected = index === 0
         ? digest.subarray(0, 16)
         : Buffer.from(hkdfSync('sha256', digest, Buffer.alloc(0), 'SharedKey', 32))
       const key = (await col.locator('.sess-key button').getAttribute('title'))!.split('\n')[0]
       expect(key).toBe(expected.toString('hex'))
+      const wire = await col.locator('.wire-row button').evaluateAll((nodes) => nodes.map(node => node.getAttribute('title')))
+      const confirmKeys = index === 0
+        ? Buffer.from(hkdfSync('sha256', digest.subarray(16), Buffer.alloc(0), 'ConfirmationKeys', 32))
+        : Buffer.from(hkdfSync('sha256', digest, Buffer.alloc(0), 'ConfirmationKeys', 64))
+      const mac = (secret: Buffer, data: Buffer) => createHmac('sha256', secret).update(data).digest('hex')
+      const confirmations = index === 0
+        ? [mac(confirmKeys.subarray(0, 16), transcript), mac(confirmKeys.subarray(16), transcript)]
+        : [mac(confirmKeys.subarray(32), bytes(wire[0])), mac(confirmKeys.subarray(0, 32), bytes(wire[1]))]
+      expect(wire.slice(2).map(value => bytes(value).toString('hex'))).toEqual(confirmations)
       if (round > 0) expect(key).not.toBe(prior[index])
       prior[index] = key
     }
     if (round === 0) await page.getByRole('button', { name: /Run one honest login/ }).click()
   }
+  const { violations } = await new AxeBuilder({ page }).include('.goodday')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  expect(violations).toEqual([])
 })
 
 for (const mode of ['unavailable', 'rejected'] as const) {
