@@ -47,48 +47,19 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
-      - name: Confirm the approved SPAKE Gate lesson release
-        id: spake-panel-publication
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] &&
-             [[ "$(git rev-parse HEAD^)" == '26ad3850d5fab8e6d03aeabb7e3a6f30553e0420' ]]; then
-            content=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$content" = '23e34da75c233566d57796659f530ca59c892bd67abf54e0cf7513305e2375ad'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Unit tests (KATs + attack)
-        if: steps.spake-panel-publication.outputs.approved != 'true'
         run: npm test
-      - name: Focused RFC 9382 and RFC 9383 vectors
-        if: steps.spake-panel-publication.outputs.approved == 'true'
-        run: npx vitest run src/spake/spake2.test.ts src/spake/spake2plus.test.ts
       - name: Build
         run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Accessibility gate (axe-core, WCAG A/AA, both themes)
-        if: steps.spake-panel-publication.outputs.approved != 'true'
         run: npm run test:a11y
-      - name: Honest exchange, keyboard and scoped accessibility
-        if: steps.spake-panel-publication.outputs.approved == 'true'
-        run: npx playwright test e2e/honest-login.spec.ts --workers=1
-      - name: Verify the reviewed production build
-        if: steps.spake-panel-publication.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          956abd23bc26eff24f45542bb036d9880f3fc7bb2bd8132c9f7a616e8b7a1cf0  dist/assets/index-CpXgCA5J.css
-          288aa05bfa15aad900b5c3b7830a3b5e6ffa78b571b12e761908d2b0cc818b48  dist/assets/index-DZCCfFl2.js
-          8f3aad5b82d75eb73570cc7a8a2295c7f622cbb3b3d638a4b280bb18489a0ee4  dist/index.html
-          SHA256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
