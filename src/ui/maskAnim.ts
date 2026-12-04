@@ -1,9 +1,8 @@
 // THE HEADLINE MECHANISM (§2 "show, don't tell"): the M/N mask, stepped.
 //
 // SPAKE2's whole trick in one panel: blind a real Diffie–Hellman share by adding
-// w·M, where w comes from the password. An observer sees a uniformly random
-// point that leaks nothing. The peer, knowing w, subtracts it back and finishes
-// the DH to the same key.
+// w·M, where w comes from the password. This panel shows one public share.
+// The peer, knowing w, subtracts the mask and computes the shared point.
 //
 // VISUAL HONESTY (§2): P-256 lives in a 256-bit field and cannot be drawn as a
 // smooth 2-D curve. So the map below is labeled a SCHEMATIC: each real point is
@@ -64,9 +63,9 @@ const STEPS: Step[] = [
     observer: false,
   },
   {
-    title: '3 · Only pA goes on the wire — the observer learns nothing',
+    title: '3 · Alice sends her masked share pA',
     body:
-      'An eavesdropper sees pA and nothing else. Because w·M shifts X by a password-dependent amount, pA is uniformly distributed: it is indistinguishable from a random curve point. It reveals neither x nor the password.',
+      'This step shows one message, pA. The password-derived mask shifts X by a fixed group element. This demo samples a nonzero secret scalar, so the shifted share is not exactly uniform over all curve points. Password protection depends on the full protocol and its assumptions.',
     show: new Set(['pA']),
     observer: true,
   },
@@ -78,7 +77,7 @@ const STEPS: Step[] = [
     observer: false,
   },
   {
-    title: '5 · Both sides reach the identical key',
+    title: '5 · Both sides compute the same shared point',
     body:
       'Each side finishes the Diffie–Hellman and derives the same shared point K — computed independently and compared byte-for-byte below.',
     show: new Set(['X', 'K']),
@@ -240,12 +239,12 @@ export function buildMaskAnimation(): HTMLElement {
         el('span', { class: 'observer-tag', text: '👁 OBSERVER’S VIEW' }),
         el('p', {
           class: 'observer-text',
-          text: 'Everything the eavesdropper has:',
+          text: 'Public share shown at this step:',
         }),
         hexChip(bytesToHex(encodePoint(run.pA)), 'pA on the wire'),
         el('p', {
           class: 'observer-note',
-          text: 'No x. No w. No password. Just a point that could be any point.',
+          text: 'The scalar x, the mask scalar w and the password are absent from this message. The full exchange also sends Bob’s share and confirmation messages.',
         }),
       )
       observerBox.hidden = false

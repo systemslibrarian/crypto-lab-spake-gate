@@ -87,7 +87,7 @@ goodday.body.append(buildGoodDayPanel())
 const mask = section(
   'mask',
   'The M / N mask, stepped',
-  'The one idea SPAKE2 exists for: blind a real Diffie–Hellman share with the password so the wire leaks nothing, then let the peer subtract the blind back off. Step through it.',
+  'Step through how SPAKE2 masks a Diffie–Hellman share with a password-derived point and how the peer removes that mask locally.',
 )
 mask.body.append(buildMaskAnimation())
 

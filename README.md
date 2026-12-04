@@ -22,7 +22,7 @@ The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256 (the elliptic-cu
 
 ## Exhibits
 
-1. **The M / N mask, stepped** — the headline mechanism. Watch a real Diffie–Hellman share `X = x·P` get blinded to `pA = X + w·M`, see the *observer's view* (a uniformly random point that leaks nothing), then watch the peer subtract `w·M` back off and both sides land on the same key `K` (compared byte-for-byte).
+1. **The M / N mask, stepped** — the headline mechanism. Watch a real Diffie–Hellman share `X = x·P` get blinded to `pA = X + w·M`, inspect this one masked message, then watch the peer subtract `w·M` back off and both sides land on the same key `K` (compared byte-for-byte).
 2. **Why M and N are nothing-up-my-sleeve** — the published P-256 points and the RFC SHA-256 candidate-decoding procedure. The browser checks point validity. Both protocols use the points in their shares, and only SPAKE2+ includes M and N as fields in TT. RFC 9383 §3.3 explicitly allows the adversary to know the discrete logarithm of N under its proof assumptions.
 3. **Steal the database** — register one password on a balanced server and an augmented one, steal both, and see what the thief can do. The **cryptographic result** and the **security verdict** are shown as two independent indicators: a forged-but-accepted login reads as **ALARM**, not green. Includes a **real offline dictionary attack** you run against the stolen SPAKE2+ record — it succeeds on `password123` and fails on a strong passphrase.
 4. **SPAKE2 vs SPAKE2+ vs OPAQUE** — a three-way table of what each server stores, what breaks on compromise, and how registration differs.

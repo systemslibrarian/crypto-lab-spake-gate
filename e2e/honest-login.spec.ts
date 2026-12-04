@@ -59,3 +59,20 @@ for (const mode of ['unavailable', 'rejected'] as const) {
     await expect(chip).toHaveText(original!)
   })
 }
+
+
+test('the mask walkthrough distinguishes one share, the full exchange, and the shared point', async ({ page }) => {
+  await page.goto('./#mask')
+  const mask = page.locator('#mask')
+  const next = mask.getByRole('button', { name: /Next/ })
+  await next.click()
+  await next.click()
+  await expect(mask.locator('.observer-box')).toBeVisible()
+  await expect(mask.locator('.observer-box')).toContainText('Public share shown at this step')
+  await expect(mask.locator('.observer-box')).toContainText('confirmation messages')
+  await expect(mask.locator('.step-body')).toContainText('samples a nonzero secret scalar')
+  await next.click()
+  await expect(mask.locator('.observer-box')).toBeHidden()
+  await next.click()
+  await expect(mask.locator('.step-title')).toContainText('compute the same shared point')
+})
