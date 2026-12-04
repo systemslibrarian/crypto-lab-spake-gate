@@ -27,7 +27,7 @@ const hero = el('header', { class: 'cl-hero' }, [
     el('span', { class: 'cl-hero-why-label', text: 'WHY IT MATTERS' }),
     el('p', {
       class: 'cl-hero-why-text',
-      text: 'Databases get breached. A balanced PAKE server holds a secret that IS the user; an augmented one holds a verifier that only forces an offline guess. Same login, wildly different blast radius when it leaks.',
+      text: 'The two server records expose different roles. A stolen SPAKE2 record can authenticate as either party. A stolen SPAKE2+ record exposes the server role and allows offline password guesses aimed at the client role.',
     }),
   ]),
 ])
@@ -47,7 +47,7 @@ const intro = el('section', { id: 'intro', class: 'card intro-card', 'aria-label
     }),
   ]),
   el('p', {
-    text: 'A balanced PAKE (SPAKE2) assumes both sides know the password. An augmented PAKE (SPAKE2+) is asymmetric: only the client knows the full password; the server keeps a verifier that can check a login but not perform one. In each honest exchange the two participants agree on one key. Compare the SPAKE2 key with the SPAKE2+ key below: the selected profiles derive different lengths and values.',
+    text: 'A balanced PAKE (SPAKE2) assumes both sides know the password. An augmented PAKE (SPAKE2+) is asymmetric: only the client knows the full password; the server keeps a registration record for its own verifier role. That record does not directly supply the credentials for the client role. In each honest exchange the two participants agree on one key. Compare the SPAKE2 key with the SPAKE2+ key below: the selected profiles derive different lengths and values.',
   }),
   el('div', { class: 'jargon' }, [
     jargon('Balanced', 'Both parties hold the same secret (here, the scalar w). SPAKE2 is balanced.'),
@@ -101,7 +101,7 @@ constants.body.append(buildConstantsPanel())
 const compromise = section(
   'compromise',
   'The bad day: steal the database',
-  'The same login you just watched succeed on both — now take both databases and watch the outcomes diverge. This runs against the real primitive: you cause the failure.',
+  'Compare attempts to impersonate the client after each server record is exposed. The SPAKE2+ record can also be used as the server, a separate consequence from the client-side test shown here.',
 )
 compromise.body.append(buildCompromisePanel())
 

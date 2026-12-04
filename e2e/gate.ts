@@ -834,9 +834,8 @@ async function steal(page: Page): Promise<void> {
  *    ships loaded with the WEAK password, where the offline dictionary attack
  *    SUCCEEDS and the augmented verdict ends `IMPERSONATED (after offline
  *    crack)`. The strong password is the other branch: the dictionary is
- *    exhausted, `spake2PlusHeldOutcome` renders, and `.verdict.is-secure` — a
- *    whole ink — is painted nowhere else on the page. Driving one and not the
- *    other scans half of the lab's argument.
+ *    exhausted, the bounded no-match verdict renders. Each result is scanned in
+ *    the dictionary walkthrough.
  *
  *  - EVERY STEP OF THE MASK WALKTHROUGH, FORWARD AND BACK. Step 3 is the only
  *    state that reveals `.observer-box`, which is the only place `--warn-text`
@@ -951,9 +950,8 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('.log-row')).toHaveCount(15); // 14 candidates + "exhausted"
   await expect(page.locator('.log-row.exhausted')).toHaveCount(1);
   await expect(page.locator('.log-row.hit')).toHaveCount(0);
-  // `.verdict.is-secure` is painted nowhere else on this page.
-  await expect(page.locator('.verdict.is-secure')).toHaveCount(1);
-  await scanAt('dictionary exhausted: the augmented record held');
+  await expect(page.locator('.verdict.is-degraded')).toContainText('NO MATCH IN THIS LIST');
+  await scanAt('dictionary exhausted without a match');
 
   await focusByKeyboard(page, '.attack-log');
   await scanAt('the overflowing attack log focused from the keyboard');

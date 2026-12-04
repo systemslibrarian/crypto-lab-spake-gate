@@ -9,14 +9,14 @@ A browser teaching demo in the [Crypto Lab](https://crypto-lab.systemslibrarian.
 A **PAKE** (Password-Authenticated Key Exchange) turns a shared password into a strong shared key without ever putting the password on the wire and without leaking anything an eavesdropper could grind offline.
 
 - **SPAKE2** is a *balanced* PAKE: both parties hold the same secret scalar `w` (derived from the password). The server stores `w`.
-- **SPAKE2+** is an *augmented* PAKE: registration splits the password into `w0` and `w1`. The client keeps both; the server stores only `w0` and the point `L = w1·P`. That record can *verify* a login but cannot *perform* one.
+- **SPAKE2+** is an *augmented* PAKE: registration splits the password into `w0` and `w1`. The client keeps both; the server stores only `w0` and the point `L = w1·P`. That record supplies the verifier role. It does not directly supply the credentials for the client role.
 
 With the same password, the two participants in each exchange agree on their own session key. In the lab's SHA-256 profiles, SPAKE2 produces a 16-byte Ke and SPAKE2+ produces a 32-byte K_shared. Their server records also differ:
 
-- Steal a **SPAKE2** database → you have `w`, and `w` is everything the client uses on this service. You **are** the client, permanently, with **no cracking**. (The plaintext password isn't directly exposed — `w` is a PBKDF2 image — so reuse on *other* sites still needs an offline crack; but impersonation *here* needs none.)
-- Steal a **SPAKE2+** database → you have `(w0, L)`. You cannot impersonate the client without `w1`, so you are **forced into an offline dictionary attack** on the password. A weak password falls; a strong one holds.
+- Steal a **SPAKE2** database → you have `w`, and `w` is everything the client uses on this service. The scalar allows impersonation as either party while the same credential remains valid. (The plaintext password isn't directly exposed — `w` is a PBKDF2 image — so reuse on *other* sites still needs an offline crack; but impersonation *here* needs none.)
+- Steal a **SPAKE2+** database → you have `(w0, L)`. The record exposes the verifier role and enables offline password guessing aimed at recovering the client credential. A finite dictionary can miss the password.
 
-**Precision that matters:** SPAKE2+ does **not** prevent an offline attack — it *forces* one. Augmentation buys work, not immunity.
+[RFC 9383 §§3.2–3.4](https://www.rfc-editor.org/rfc/rfc9383.html#section-3.2) specifies the registration record and the inputs for each role. This lesson’s dictionary result concerns the client role.
 
 The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256 (the elliptic-curve group and hash primitives come from [`@noble/curves`](https://github.com/paulmillr/noble-curves) and `@noble/hashes`, pinned at `^2.4.0` — later than either audit: curves records "at version 2.3.0, in Aug 2026, by [Trail of Bits]" and hashes "at version 1.0.0, in Jan 2022, independently, by [Cure53]", so the RFC 9382 and RFC 9383 vectors below are the check that does not rest on an audit). The M/N masking — the actual teaching subject — is written out in full so you can read it. **This is a teaching demo, not production crypto.**
 
@@ -37,10 +37,10 @@ shared and password-derived values and is kept by the participants.
 
 ## When to Use It
 
-- **Use SPAKE2+** when a server authenticates users by password and you want a database leak to force offline work rather than hand over impersonation — e.g. Matter PASE or an augmented login where you cannot assume the server is never breached.
+- **Use SPAKE2+** when a server authenticates users by password and you want a stolen registration record to withhold the client credential — e.g. Matter PASE or an augmented login where you cannot assume the server is never breached.
 - **Use SPAKE2** only when both endpoints legitimately share the secret and neither is a persistent, breachable store of many users' passwords (e.g. a symmetric pairing between two devices you control).
 - **Do NOT use SPAKE2** as a server-side password-authentication scheme for many users. A single database leak is total account takeover with no cracking step. This is the failure the demo exists to show.
-- **Do NOT treat any PAKE as a substitute for a strong password.** Augmented PAKEs force offline attacks; they do not survive guessable passwords.
+- **Do NOT treat any PAKE as a substitute for a strong password.** A compromise can permit offline guessing. Use a password or passcode policy appropriate to the deployment.
 
 ## Live Demo
 

@@ -79,13 +79,13 @@ export function spake2PlusLeakOutcome(): SeparatedOutcome {
       state: 'not-run',
       label: 'No forged handshake',
       detail:
-        'The stolen record is (w0, L). It verifies logins but cannot produce a client login — that needs w1, which the server never held.',
+        'This panel has not established a client login. The exposed record holds the verifier credentials, so it can be used to impersonate the server.',
     },
     verdict: {
       state: 'degraded',
-      label: 'HELD — offline attack forced',
+      label: 'VERIFIER RECORD EXPOSED',
       detail:
-        'Integrity holds for now, but the leak is not harmless: the attacker can now grind the password offline against the record. SPAKE2+ does not prevent that — it forces it.',
+        'The record allows offline password guesses against the client credential.',
     },
   }
 }
@@ -143,13 +143,13 @@ export function spake2PlusHeldOutcome(): SeparatedOutcome {
       state: 'not-run',
       label: 'No forged handshake',
       detail:
-        'The dictionary was exhausted without recovering w1. With no w1 there is no client login to forge.',
+        'The tested dictionary was exhausted without a match. The client-side attempt remains unresolved.',
     },
     verdict: {
-      state: 'secure',
-      label: 'HELD',
+      state: 'degraded',
+      label: 'NO MATCH IN THIS LIST',
       detail:
-        'A strong password outran the offline attack. This is exactly what augmentation is for: the leak is survivable when the password is not guessable.',
+        'A different password list or a larger search could give a different result. The exposed record still enables the verifier role.',
     },
   }
 }

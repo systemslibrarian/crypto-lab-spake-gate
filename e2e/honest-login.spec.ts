@@ -76,3 +76,16 @@ test('the mask walkthrough distinguishes one share, the full exchange, and the s
   await next.click()
   await expect(mask.locator('.step-title')).toContainText('compute the same shared point')
 })
+
+test('the registration comparison distinguishes exposed client and server roles', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('.')
+  const table = page.locator('#comparison .cmp-table')
+  await expect(table).toContainText('The stolen record exposes the verifier role')
+  await expect(table).toContainText('does not directly provide the client credential')
+  await expect(table).toContainText('Server impersonation also depends on exposure of the server authentication key')
+  await expect(page.locator('#compromise')).toContainText('Compare attempts to impersonate the client')
+  const scan = await new AxeBuilder({ page }).include('#comparison')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  expect(scan.violations).toEqual([])
+})

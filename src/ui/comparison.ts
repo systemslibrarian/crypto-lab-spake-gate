@@ -22,7 +22,7 @@ const COLS: Col[] = [
     tag: 'balanced PAKE · RFC 9382',
     serverStores: 'w — the password-equivalent scalar (both sides hold the same secret).',
     onCompromise:
-      'Total. w is the client. Instant, permanent impersonation with no cracking.',
+      'The shared scalar can authenticate as either party while the same credential remains valid.',
     compromiseClass: 'is-bad',
     registration: 'Symmetric — server ends up holding the same secret the client uses.',
     authentication: 'Two masked shares and a confirmation from each participant.',
@@ -30,9 +30,9 @@ const COLS: Col[] = [
   {
     name: 'SPAKE2+',
     tag: 'augmented PAKE · RFC 9383',
-    serverStores: 'w0 and L = w1·P. Verifies a login; cannot produce one.',
+    serverStores: 'w0 and L = w1·P, the credentials for the verifier role.',
     onCompromise:
-      'Survivable. No direct impersonation — the attacker is forced into an offline dictionary attack, which a strong password defeats.',
+      'The stolen record exposes the verifier role and permits offline password guessing. The record does not directly provide the client credential.',
     compromiseClass: 'is-mid',
     registration: 'Asymmetric — the client keeps w1; the server never sees it.',
     authentication: 'Two masked shares and a confirmation from each participant. Both compute V locally for the transcript.',
@@ -41,9 +41,9 @@ const COLS: Col[] = [
     name: 'OPAQUE',
     tag: 'augmented aPAKE · RFC 9807',
     serverStores:
-      'An OPRF key + an encrypted envelope. The server never learns the password, even during registration.',
+      'An OPRF seed, a server authentication key, and per-client registration records. The password stays on the client during registration.',
     onCompromise:
-      'Survivable, like SPAKE2+: an offline dictionary attack is still forced, but the password is never exposed to the server at any point.',
+      'Exposed OPRF and client records enable offline password guessing. Server impersonation also depends on exposure of the server authentication key.',
     compromiseClass: 'is-good',
     registration: 'OPRF-blinded — the password is stretched with a key only the server holds.',
     authentication: 'OPRF evaluation → envelope decryption → an authenticated key exchange.',
