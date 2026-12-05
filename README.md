@@ -6,7 +6,7 @@ A browser teaching demo in the [Crypto Lab](https://crypto-lab.systemslibrarian.
 
 ## What It Is
 
-A **PAKE** (Password-Authenticated Key Exchange) turns a shared password into a strong shared key without ever putting the password on the wire and without leaking anything an eavesdropper could grind offline.
+A **PAKE** (Password-Authenticated Key Exchange) establishes an authenticated shared key without sending the password. A passive recording of an honest exchange does not provide an offline password test. The separate registration-record exposure lesson explains what changes after a compromise.
 
 - **SPAKE2** is a *balanced* PAKE: both parties hold the same secret scalar `w` (derived from the password). The server stores `w`.
 - **SPAKE2+** is an *augmented* PAKE: registration splits the password into `w0` and `w1`. The client keeps both; the server stores only `w0` and the point `L = w1·P`. That record supplies the verifier role. It does not directly supply the credentials for the client role.

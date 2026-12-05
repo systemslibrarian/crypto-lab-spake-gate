@@ -113,3 +113,18 @@ test('mask stepper keeps focus at its endpoints and distinguishes a point from a
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(violations).toEqual([])
 })
+
+test('the opening lesson distinguishes passive observation from profile-specific password setup', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./#intro')
+  const intro = page.locator('#intro')
+  const scope = page.locator('#scope')
+  await expect(intro).toContainText('A passive recording of an honest exchange')
+  await expect(intro).toContainText('both sides use the same password-derived value w')
+  await expect(scope).toContainText('Each protocol profile sets its own salt and iteration requirements')
+  await expect(scope).toContainText('a random salt per device and allows 1,000–100,000 iterations')
+  await expect(scope).not.toContainText('far more iterations')
+  const { violations } = await new AxeBuilder({ page }).include('#intro').include('#scope')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  expect(violations).toEqual([])
+})

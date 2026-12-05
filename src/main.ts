@@ -43,11 +43,11 @@ const intro = el('section', { id: 'intro', class: 'card intro-card', 'aria-label
     }),
     el('strong', { text: 'PAKE' }),
     el('span', {
-      text: ' (Password-Authenticated Key Exchange) lets two parties turn a shared password into a strong shared key — without ever sending the password, and without a snoop learning anything they could grind offline. ',
+      text: ' (Password-Authenticated Key Exchange) lets two parties establish an authenticated shared key without sending the password. A passive recording of an honest exchange does not give the observer a way to check password guesses offline. ',
     }),
   ]),
   el('p', {
-    text: 'A balanced PAKE (SPAKE2) assumes both sides know the password. An augmented PAKE (SPAKE2+) is asymmetric: only the client knows the full password; the server keeps a registration record for its own verifier role. That record does not directly supply the credentials for the client role. In each honest exchange the two participants agree on one key. Compare the SPAKE2 key with the SPAKE2+ key below: the selected profiles derive different lengths and values.',
+    text: 'In balanced SPAKE2, both sides use the same password-derived value w. In augmented SPAKE2+, the client uses the password and the server uses its own registration record. That record does not directly supply the credentials for the client role. In each honest exchange the two participants agree on one key. Compare the SPAKE2 key with the SPAKE2+ key below: the selected profiles derive different lengths and values.',
   }),
   el('div', { class: 'jargon' }, [
     jargon('Balanced', 'Both parties hold the same secret (here, the scalar w). SPAKE2 is balanced.'),
@@ -70,7 +70,7 @@ const scoping = el('section', { id: 'scope', class: 'card scoping-card', 'aria-l
   el('ul', { class: 'scoping-list', role: 'list' }, [
     el('li', { role: 'listitem', html: '<strong>Real crypto.</strong> SPAKE2 and SPAKE2+ are hand-rolled over real P-256 (group ops via @noble/curves, pinned at ^2.4.0 — later than its latest audit, “at version 2.3.0, in Aug 2026, by Trail of Bits”) and pass the RFC 9382 and RFC 9383 known-answer test vectors bit-for-bit.' }),
     el('li', { role: 'listitem', html: '<strong>Not production.</strong> This is a teaching demo. Everything runs in your browser tab, in memory; nothing is persisted or sent anywhere.' }),
-    el('li', { role: 'listitem', html: '<strong>What’s simplified.</strong> The PBKDF2 iteration count is deliberately low so the offline attack visibly runs in a tab. A real deployment uses a per-record salt and far more iterations — which slows the attacker too, but does not change which side can be impersonated.' }),
+    el('li', { role: 'listitem', html: '<strong>What’s simplified.</strong> The honest walkthrough uses a fixed teaching salt and 2,000 PBKDF2-HMAC-SHA-256 iterations. Each protocol profile sets its own salt and iteration requirements. For example, Matter Core 1.3 specifies a random salt per device and allows 1,000–100,000 iterations.' }),
     el('li', { role: 'listitem', html: '<strong>What it does NOT prove.</strong> It does not prove SPAKE2+ (or OPAQUE) makes leaks harmless — a weak password still falls to offline guessing. Augmentation buys work, not immunity.' }),
   ]),
 ])
