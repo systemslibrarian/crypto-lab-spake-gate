@@ -165,6 +165,10 @@ export function buildGoodDayPanel(): HTMLElement {
     class: 'goodday-sub',
     text: 'This panel compares the peers’ group elements and computes the confirmation MACs. It does not send or verify a received MAC. In both protocols, each peer must verify the other peer’s confirmation before treating the exchange as complete.',
   })
-  root.append(scope, runBtn, columns, takeaway)
+  const setup = el('p', {
+    class: 'goodday-sub',
+    text: `Both examples use one fixed password, a fixed teaching salt and ${DEMO_PBKDF2_ITERS.toLocaleString('en-US')} PBKDF2-HMAC-SHA-256 iterations. The setup scalars stay fixed while rerunning samples new ephemeral scalars for each handshake.`,
+  })
+  root.append(scope, setup, runBtn, columns, takeaway)
   return root
 }

@@ -1,7 +1,7 @@
 // Password stretching → protocol scalars.
 //
-// Real deployments feed the password through a slow, salted Memory-Hard Function
-// (PBKDF2 / scrypt / Argon2) before it becomes a scalar. RFC 9382/9383's own
+// The application chooses a password KDF before reduction to a scalar. This
+// demo uses salted, iteration-based PBKDF2; scrypt and Argon2 are memory-hard. RFC 9382/9383's own
 // test vectors SKIP this step and hand w / w0 / w1 over directly — so this file
 // is NOT exercised by the KATs. It exists so the live demo derives records from
 // real typed passwords, and so the offline-attack panel has something real to
@@ -9,9 +9,8 @@
 //
 // HONEST SCOPING: the iteration count here is deliberately LOW so the offline
 // attack visibly runs in a browser tab. Matter PASE uses PBKDF2
-// with 1,000–100,000 iterations and a per-record salt. A low count makes the
-// dictionary attack faster for BOTH the demo and a real attacker — it does not
-// change what is being taught (which side can crack, and that it must).
+// with 1,000–100,000 iterations and a per-record salt. The iteration count controls work per guess. It does not change the input
+// required of each role.
 
 import { pbkdf2 } from '@noble/hashes/pbkdf2.js'
 import { sha256 } from '@noble/hashes/sha2.js'

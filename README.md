@@ -52,7 +52,7 @@ Type a password, steal both databases, and run the offline attack. Everything ru
 
 - **Parameter provenance.** Compare the public generation procedure in [RFC 9382 Appendix A](https://www.rfc-editor.org/rfc/rfc9382.html#appendix-A) and [RFC 9383 Appendix B](https://www.rfc-editor.org/rfc/rfc9383.html#appendix-B). Point membership checks establish that the values lie on the curve. The proof assumptions depend on the protocol profile.
 - **Weak passwords.** Against a stolen SPAKE2+ record, a dictionary word is recovered in milliseconds. The augmented record only raises the cost from *zero* (SPAKE2) to *one offline guess per candidate* (SPAKE2+).
-- **Low KDF cost.** This demo uses a deliberately low PBKDF2 iteration count so the attack is visible in a tab. Real deployments use a per-record salt and far more iterations, slowing the attacker — but not changing which side can be impersonated.
+- **Password setup.** The honest walkthrough uses a fixed teaching password and salt with 2,000 PBKDF2-HMAC-SHA-256 iterations. Rerunning changes the ephemeral scalars. An application profile sets its own KDF and parameters. For example, [Matter Core 1.3 §3.9](https://csa-iot.org/wp-content/uploads/2024/05/matter-1-3-core-specification.pdf#page=80) specifies 1,000–100,000 PBKDF2 iterations.
 - **Balanced storage of many users' `w`.** Using SPAKE2 as a server login scheme means the database *is* the set of every user's credential.
 
 ## Real-World Usage
@@ -88,10 +88,6 @@ Requires Node 20.19+; CI uses Node 24. The a11y gate needs a Chromium browser: `
   - **8 attack tests** (`src/attack/offline.test.ts`): the offline dictionary attack cracks a weak password and fails on a strong one; the recovered `w1` genuinely reconstructs `L`; a forged SPAKE2+ login built from the cracked halves is accepted by an honest verifier holding only `(w0, L)` — and is **rejected** when `w1` is wrong even though `w0` is right; and a stolen SPAKE2 `w` is accepted by the real verifier while a wrong `w` is rejected.
   - **9 primitive compatibility controls** (`src/spake/primitive-compatibility.test.ts`): P-256 encoding against native ECDH, malformed/off-curve/infinity rejection, scalar boundaries, and SHA-256/HMAC/HKDF/PBKDF2 against Node's independent crypto provider. These controls supplement the published protocol vectors; they do not establish constant-time execution or production suitability.
 - **Accessibility gate:** `@axe-core/playwright` scans the production build for zero WCAG 2.1 A/AA violations in **both** themes; the GitHub Pages deploy is blocked if it fails.
-
-## Performance
-
-The full SPAKE2/SPAKE2+ handshake is a handful of P-256 scalar multiplications — sub-millisecond. The offline attack's cost is dominated by PBKDF2; the demo's low iteration count keeps a full dictionary sweep under a second so it renders live.
 
 ---
 

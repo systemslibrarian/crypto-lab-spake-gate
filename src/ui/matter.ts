@@ -16,13 +16,13 @@ export function buildMatterPanel(): HTMLElement {
           text: 'The Matter commissioner extracts the setup passcode from the QR payload or manual pairing code. These onboarding formats also encode commissioning data, such as a discriminator. The setup passcode is the password input to SPAKE2+ in Matter’s Passcode-Authenticated Session Establishment (PASE).',
         }),
         el('ul', { class: 'matter-list', role: 'list' }, [
-          el('li', { role: 'listitem', text: 'The device uses a SPAKE2+ verifier (w0, L) derived from the passcode via PBKDF2 and group arithmetic.' }),
+          el('li', { role: 'listitem', text: 'The device uses a SPAKE2+ verifier (w0, L) derived from the passcode through PBKDF2 and group arithmetic. Matter Core 1.3 specifies 1,000–100,000 iterations, with the count and salt supplied as pairing parameters. The classroom example uses its own fixed setup inputs.' }),
           el('li', { role: 'listitem', text: 'The commissioner uses the passcode to derive the prover inputs. The peers use confirmations before accepting the session.' }),
           el('li', { role: 'listitem', text: 'Matter can use Thread for connectivity. PASE is part of Matter application commissioning. Thread network commissioning is a separate procedure.' }),
         ]),
         el('a', {
           href: 'https://csa-iot.org/wp-content/uploads/2024/05/matter-1-3-core-specification.pdf',
-          text: 'Matter Core 1.3, §§4.14.1 and 5.1',
+          text: 'Matter Core 1.3, §§3.9, 4.14.1 and 5.1',
         }),
       ]),
     ]),
