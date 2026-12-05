@@ -163,7 +163,7 @@ export function buildGoodDayPanel(): HTMLElement {
 
   const scope = el('p', {
     class: 'goodday-sub',
-    text: 'This panel compares the peers’ group elements and computes the confirmation MACs. It does not send or verify a received MAC. In both protocols, each peer must verify the other peer’s confirmation before treating the exchange as complete.',
+    text: 'This panel compares the peers’ group elements and uses one participant-local transcript per protocol to compute the displayed key schedule and confirmation MACs. It does not send or verify a received MAC. In both protocols, each peer must verify the other peer’s confirmation before treating the exchange as complete.',
   })
   const setup = el('p', {
     class: 'goodday-sub',

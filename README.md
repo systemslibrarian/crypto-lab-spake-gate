@@ -22,18 +22,15 @@ The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256 (the elliptic-cu
 
 ## Exhibits
 
-1. **The M / N mask, stepped** — the headline mechanism. Watch a real Diffie–Hellman share `X = x·P` get blinded to `pA = X + w·M`, inspect this one masked message, then watch the peer subtract `w·M` back off and both sides land on the same key `K` (compared byte-for-byte).
+1. **The M / N mask, stepped** — the headline mechanism. Watch a real Diffie–Hellman share `X = x·P` get blinded to `pA = X + w·M`, inspect this one masked message, then watch the peer subtract `w·M` back off and both sides land on the same shared point `K` (compared byte-for-byte). The key derivation is shown separately.
 2. **Why M and N are nothing-up-my-sleeve** — the published P-256 points and the RFC SHA-256 candidate-decoding procedure. The browser checks point validity. Both protocols use the points in their shares, and only SPAKE2+ includes M and N as fields in TT. RFC 9383 §3.3 explicitly allows the adversary to know the discrete logarithm of N under its proof assumptions.
-3. **Steal the database** — register one password on a balanced server and an augmented one, steal both, and see what the thief can do. The **cryptographic result** and the **security verdict** are shown as two independent indicators: a forged-but-accepted login reads as **ALARM**, not green. Includes a **real offline dictionary attack** you run against the stolen SPAKE2+ record — it succeeds on `password123` and fails on a strong passphrase.
+3. **Steal the database** — register one password on a balanced server and an augmented one, steal both, and see what the thief can do. The **cryptographic result** and the **security verdict** are shown as two independent indicators: a forged-but-accepted login reads as **ALARM**, not green. Includes a **real offline dictionary attack** you run against the stolen SPAKE2+ record — it reports whether the password appears in the configured candidate list. A miss establishes only that no candidate in that list matched.
 4. **SPAKE2 vs SPAKE2+ vs OPAQUE** — a three-way table of what each server stores, what breaks on compromise, and how registration differs.
 5. **Where SPAKE2+ appears in Matter commissioning** — PASE uses a setup passcode extracted from the QR payload or manual pairing code. Those formats carry additional commissioning fields.
 
 The honest-login panel compares the peers’ group elements and lists the computed
 wire shares and confirmation MACs. A protocol peer must verify the received MAC
-before treating the exchange as complete. The panel runs both sides locally and
-does not check a received MAC. Its expert
-view reconstructs the participant-local key-derivation transcript TT, which contains
-shared and password-derived values and is kept by the participants.
+before treating the exchange as complete. The panel computes group elements for both peers locally and derives the displayed schedule from one participant-local transcript per protocol. It does not check a received MAC. The expert view shows TT, which contains shared and password-derived values and is kept by the participants.
 
 ## When to Use It
 

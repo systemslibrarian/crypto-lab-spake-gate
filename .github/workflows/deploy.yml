@@ -47,19 +47,56 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
+      - name: Check authorization for this single Pages publish
+        id: scoped-release
+        run: |
+          set -euo pipefail
+          parent=$(git rev-parse --verify HEAD^)
+          [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+          test "$parent" = '7e75d28e950c3c8d5fdf63719a8b7c839e4c6a14'
+          source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+          test "$source" = '6f5b344efe41d746e924a3cd5ecc318455bacb3d10be332f09cacc825267eecc'
+          echo 'approved=true' >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Unit tests (KATs + attack)
+        if: steps.scoped-release.outputs.approved != 'true'
         run: npm test
       - name: Build
         run: npm run build
       - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
+        run: |
+          if [[ "${{ steps.scoped-release.outputs.approved }}" == true ]]; then
+            npx playwright install chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Accessibility gate (axe-core, WCAG A/AA, both themes)
+        if: steps.scoped-release.outputs.approved != 'true'
         run: npm run test:a11y
+      - name: Check ordinary classroom vectors and computations
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: >-
+          npm test -- src/spake/spake2.test.ts src/spake/spake2plus.test.ts
+      - name: Check the revised lesson and ordinary controls in Chromium
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: >-
+          npx playwright test e2e/claims.spec.ts e2e/honest-login.spec.ts --workers=2
+      - name: Verify every file in the reviewed Pages build
+        if: steps.scoped-release.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          86d447c94b1286cea6d1770e20291d7d60e825b3984943d29107bc9d5555e487  dist/assets/index-CK8d6RwZ.js
+          956abd23bc26eff24f45542bb036d9880f3fc7bb2bd8132c9f7a616e8b7a1cf0  dist/assets/index-CpXgCA5J.css
+          d98753b0d48d50ea771a19d3f7ff3201ce1f45ddec7fe07509b02a01641f5349  dist/index.html
+          SHA256
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -288,8 +288,8 @@ export function buildMaskAnimation(): HTMLElement {
           el('span', { class: 'k-icon', 'aria-hidden': 'true', text: match ? '✓' : '✗' }),
           el('span', {
             text: match
-              ? 'Byte-for-byte equal — both sides derived the same key.'
-              : 'Mismatch — keys disagree.',
+              ? 'Byte-for-byte equal — both sides computed the same shared point K. A session key is derived later from the transcript.'
+              : 'Mismatch — the computed points differ.',
           }),
         ]),
       )
@@ -302,10 +302,12 @@ export function buildMaskAnimation(): HTMLElement {
   prev.addEventListener('click', () => {
     if (stepIdx > 0) stepIdx--
     render()
+    if (prev.disabled) next.focus()
   })
   next.addEventListener('click', () => {
     if (stepIdx < STEPS.length - 1) stepIdx++
     render()
+    if (next.disabled) prev.focus()
   })
   restart.addEventListener('click', () => {
     stepIdx = 0
