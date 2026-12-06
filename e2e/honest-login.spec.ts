@@ -12,9 +12,14 @@ test('two honest exchanges derive their own keys from fresh transcripts', async 
   await expect(page.locator('#matter')).toContainText('1,000–100,000 iterations')
   await expect(page.locator('.goodday')).toContainText('does not send or verify a received MAC')
   await expect(page.locator('.goodday')).toContainText('each peer must verify the other peer’s confirmation')
-  await expect(columns.nth(0)).toContainText('RFC 9382 requires both confirmations and does not specify an order between them')
-  await expect(columns.nth(1)).toContainText('RFC 9383 order, with the verifier confirming first')
-  await expect(columns.nth(1).locator('.wire-label').nth(2)).toHaveText('server confirmation (confirmV)')
+  await expect(columns.nth(0)).toContainText('RFC 9382 §3.1 shows A sending cA first and B replying with cB')
+  await expect(columns.nth(1)).toContainText('RFC 9383 §3.3 has the verifier send confirmV first')
+  await expect(columns.nth(0).locator('.wire-label')).toHaveText([
+    'client → server (pA)', 'server → client (pB)', 'client confirmation (cA)', 'server confirmation (cB)',
+  ])
+  await expect(columns.nth(1).locator('.wire-label')).toHaveText([
+    'client → server (shareP)', 'server → client (shareV)', 'server confirmation (confirmV)', 'client confirmation (confirmP)',
+  ])
 
   const bytes = (value: string | null) => Buffer.from(value!.split('\n')[0], 'hex')
   const prior: string[] = []
@@ -41,7 +46,7 @@ test('two honest exchanges derive their own keys from fresh transcripts', async 
       if (round > 0) expect(key).not.toBe(prior[index])
       prior[index] = key
     }
-    if (round === 0) await page.getByRole('button', { name: /Run one honest login/ }).click()
+    if (round === 0) await page.getByRole('button', { name: /Compute a fresh exchange/ }).click()
   }
   const { violations } = await new AxeBuilder({ page }).include('.goodday')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()

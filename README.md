@@ -29,7 +29,7 @@ The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256 (the elliptic-cu
 5. **Where SPAKE2+ appears in Matter commissioning** — PASE uses a setup passcode extracted from the QR payload or manual pairing code. Those formats carry additional commissioning fields.
 
 The honest-login panel compares the peers’ group elements and lists the computed
-wire shares and confirmation MACs. A protocol peer must verify the received MAC
+wire shares and confirmation MACs. [RFC 9382 §3.1](https://www.rfc-editor.org/rfc/rfc9382.html#section-3.1) shows A sending cA and B replying with cB. [RFC 9383 §3.3](https://www.rfc-editor.org/rfc/rfc9383.html#section-3.3) has the verifier send confirmV before the prover sends confirmP. A protocol peer must verify the received MAC
 before treating the exchange as complete. The panel computes group elements for both peers locally and derives the displayed schedule from one participant-local transcript per protocol. It does not check a received MAC. The expert view shows TT, which contains shared and password-derived values and is kept by the participants.
 
 ## When to Use It

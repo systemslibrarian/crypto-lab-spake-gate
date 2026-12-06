@@ -70,7 +70,7 @@ export function buildGoodDayPanel(): HTMLElement {
   const runBtn = el('button', {
     class: 'btn btn-primary',
     type: 'button',
-    text: '▶ Run one honest login (fresh randomness)',
+    text: '▶ Compute a fresh exchange (both profiles)',
   })
   const columns = el('div', { class: 'goodday-grid' })
   const takeaway = el('div', {
@@ -102,7 +102,7 @@ export function buildGoodDayPanel(): HTMLElement {
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2 · balanced' }),
         el('p', { class: 'goodday-sub', text: 'Both sides hold w.' }),
-        el('p', { class: 'goodday-sub', text: 'Computed shares and confirmation MACs. RFC 9382 requires both confirmations and does not specify an order between them.' }),
+        el('p', { class: 'goodday-sub', text: 'RFC 9382 §3.1 shows A sending cA first and B replying with cB. Here the client plays A and the server plays B.' }),
         el('div', { class: 'wire' }, [
           wireRow('client → server (pA)', encodePoint(r2.pA), 'masked DH share: x·P + w·M'),
           wireRow('server → client (pB)', encodePoint(r2.pB), 'masked DH share: y·P + w·N'),
@@ -111,7 +111,7 @@ export function buildGoodDayPanel(): HTMLElement {
         ]),
         agreeVerdict(eq(r2.K, r2.Kverifier), 'Both sides derived the same shared point K.'),
         el('div', { class: 'sess-key' }, [
-          el('span', { class: 'sess-label', text: 'session key Ke' }),
+          el('span', { class: 'sess-label', text: 'derived key Ke' }),
           hexChip(bytesToHex(r2.Ke), 'SPAKE2 session key'),
         ]),
         transcriptDetails('Show SPAKE2 transcript & key schedule (RFC 9382 §3.3–§4)', r2.TT, [
@@ -125,7 +125,7 @@ export function buildGoodDayPanel(): HTMLElement {
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2+ · augmented' }),
         el('p', { class: 'goodday-sub', text: 'Client holds w0 & w1; server holds w0 & L.' }),
-        el('p', { class: 'goodday-sub', text: 'Computed shares and confirmation MACs in RFC 9383 order, with the verifier confirming first.' }),
+        el('p', { class: 'goodday-sub', text: 'RFC 9383 §3.3 has the verifier send confirmV first. The prover verifies it before sending confirmP.' }),
         el('div', { class: 'wire' }, [
           wireRow('client → server (shareP)', encodePoint(r3.shareP), 'masked DH share: x·P + w0·M'),
           wireRow('server → client (shareV)', encodePoint(r3.shareV), 'masked DH share: y·P + w0·N'),
@@ -137,7 +137,7 @@ export function buildGoodDayPanel(): HTMLElement {
           'Both sides agreed on Z and the augmentation element V.',
         ),
         el('div', { class: 'sess-key' }, [
-          el('span', { class: 'sess-label', text: 'session key K_shared' }),
+          el('span', { class: 'sess-label', text: 'derived key K_shared' }),
           hexChip(bytesToHex(r3.Kshared), 'SPAKE2+ session key'),
         ]),
         transcriptDetails('Show SPAKE2+ transcript & key schedule (RFC 9383 §3.3–§3.4)', r3.TT, [
