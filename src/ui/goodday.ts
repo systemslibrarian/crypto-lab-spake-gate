@@ -102,7 +102,7 @@ export function buildGoodDayPanel(): HTMLElement {
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2 · balanced' }),
         el('p', { class: 'goodday-sub', text: 'Both sides hold w.' }),
-        el('p', { class: 'goodday-sub', text: 'Computed messages in RFC wire order' }),
+        el('p', { class: 'goodday-sub', text: 'Computed shares and confirmation MACs. RFC 9382 requires both confirmations and does not specify an order between them.' }),
         el('div', { class: 'wire' }, [
           wireRow('client → server (pA)', encodePoint(r2.pA), 'masked DH share: x·P + w·M'),
           wireRow('server → client (pB)', encodePoint(r2.pB), 'masked DH share: y·P + w·N'),
@@ -125,7 +125,7 @@ export function buildGoodDayPanel(): HTMLElement {
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2+ · augmented' }),
         el('p', { class: 'goodday-sub', text: 'Client holds w0 & w1; server holds w0 & L.' }),
-        el('p', { class: 'goodday-sub', text: 'Computed messages in RFC wire order' }),
+        el('p', { class: 'goodday-sub', text: 'Computed shares and confirmation MACs in RFC 9383 order, with the verifier confirming first.' }),
         el('div', { class: 'wire' }, [
           wireRow('client → server (shareP)', encodePoint(r3.shareP), 'masked DH share: x·P + w0·M'),
           wireRow('server → client (shareV)', encodePoint(r3.shareV), 'masked DH share: y·P + w0·N'),

@@ -12,6 +12,10 @@ test('two honest exchanges derive their own keys from fresh transcripts', async 
   await expect(page.locator('#matter')).toContainText('1,000–100,000 iterations')
   await expect(page.locator('.goodday')).toContainText('does not send or verify a received MAC')
   await expect(page.locator('.goodday')).toContainText('each peer must verify the other peer’s confirmation')
+  await expect(columns.nth(0)).toContainText('RFC 9382 requires both confirmations and does not specify an order between them')
+  await expect(columns.nth(1)).toContainText('RFC 9383 order, with the verifier confirming first')
+  await expect(columns.nth(1).locator('.wire-label').nth(2)).toHaveText('server confirmation (confirmV)')
+
   const bytes = (value: string | null) => Buffer.from(value!.split('\n')[0], 'hex')
   const prior: string[] = []
   for (let round = 0; round < 2; round++) {
