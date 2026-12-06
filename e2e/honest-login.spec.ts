@@ -128,6 +128,11 @@ test('the opening lesson distinguishes passive observation from profile-specific
   await page.goto('./#intro')
   const intro = page.locator('#intro')
   const scope = page.locator('#scope')
+  await scope.getByText('Show the four live known-answer checks', { exact: true }).click()
+  await expect(scope.locator('.kat-row.ok')).toHaveCount(4)
+  await expect(scope.locator('.kat-details')).toContainText('The RFC examples start with password-derived scalars already supplied.')
+  await expect(scope.locator('.kat-details')).toContainText('These checks cover the displayed shares and MACs. Password setup and peer verification are separate steps.')
+
   await expect(intro).toContainText('A passive recording of an honest exchange')
   await expect(intro).toContainText('both sides use the same password-derived value w')
   await expect(scope).toContainText('Each protocol profile sets its own salt and iteration requirements')

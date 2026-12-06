@@ -48,7 +48,7 @@ Type a password, steal both databases, and run the offline attack. Everything ru
 ## What Can Go Wrong
 
 - **Parameter provenance.** Compare the public generation procedure in [RFC 9382 Appendix A](https://www.rfc-editor.org/rfc/rfc9382.html#appendix-A) and [RFC 9383 Appendix B](https://www.rfc-editor.org/rfc/rfc9383.html#appendix-B). Point membership checks establish that the values lie on the curve. The proof assumptions depend on the protocol profile.
-- **Weak passwords.** Against a stolen SPAKE2+ record, a dictionary word is recovered in milliseconds. The augmented record only raises the cost from *zero* (SPAKE2) to *one offline guess per candidate* (SPAKE2+).
+- **Weak passwords.** A finite dictionary can find a password only if it contains a matching candidate. The cost per check depends on the profile’s password KDF and parameters. The classroom example supplies its own settings.
 - **Password setup.** The honest walkthrough uses a fixed teaching password and salt with 2,000 PBKDF2-HMAC-SHA-256 iterations. Rerunning changes the ephemeral scalars. An application profile sets its own KDF and parameters. For example, [Matter Core 1.3 §3.9](https://csa-iot.org/wp-content/uploads/2024/05/matter-1-3-core-specification.pdf#page=80) specifies 1,000–100,000 PBKDF2 iterations.
 - **Balanced storage of many users' `w`.** Using SPAKE2 as a server login scheme means the database *is* the set of every user's credential.
 
@@ -79,7 +79,7 @@ Requires Node 20.19+; CI uses Node 24. The a11y gate needs a Chromium browser: `
 ## Build & Verify
 
 - **31 tests** (Vitest) — 10 known-answer + 8 attack + 9 primitive controls + 3 audit checks + 1 count check:
-  - **10 known-answer tests** reproducing the RFC vectors bit-for-bit:
+  - **10 known-answer tests** reproducing the RFC vectors bit-for-bit. The examples supply the password-derived scalars as inputs. They exercise the recorded protocol values after password setup:
     - `src/spake/spake2.test.ts` — all **4** RFC 9382 Appendix B SPAKE2 vectors (shares, `K`, transcript, `Ke/Ka`, `KcA/KcB`, both confirmation MACs), plus the M/N constant check.
     - `src/spake/spake2plus.test.ts` — the RFC 9383 Appendix C SPAKE2+ vector (record `L`, shares, `Z`, `V`, transcript, `K_main`, confirmation keys, `K_shared`, both MACs).
   - **8 attack tests** (`src/attack/offline.test.ts`): the offline dictionary attack cracks a weak password and fails on a strong one; the recovered `w1` genuinely reconstructs `L`; a forged SPAKE2+ login built from the cracked halves is accepted by an honest verifier holding only `(w0, L)` — and is **rejected** when `w1` is wrong even though `w0` is right; and a stolen SPAKE2 `w` is accepted by the real verifier while a wrong `w` is rejected.
