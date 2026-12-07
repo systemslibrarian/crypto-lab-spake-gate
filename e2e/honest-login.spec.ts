@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { createHash, createHmac, hkdfSync } from 'node:crypto'
+import { createHash, createHmac, hkdfSync, pbkdf2Sync } from 'node:crypto'
 import AxeBuilder from '@axe-core/playwright'
 
 test('two honest exchanges derive their own keys from fresh transcripts', async ({ page }) => {
@@ -22,12 +22,25 @@ test('two honest exchanges derive their own keys from fresh transcripts', async 
   ])
 
   const bytes = (value: string | null) => Buffer.from(value!.split('\n')[0], 'hex')
+  const kdfInput = Buffer.concat(['correct-horse-battery-staple', 'client', 'server'].flatMap(value => {
+    const data = Buffer.from(value, 'utf8')
+    const length = Buffer.alloc(8)
+    length.writeBigUInt64LE(BigInt(data.length))
+    return [length, data]
+  }))
+  const groupOrder = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n
+  const firstHalf = pbkdf2Sync(kdfInput, 'good-day-salt', 2000, 80, 'sha256').subarray(0, 40)
+  const expectedW0 = BigInt(`0x${firstHalf.toString('hex')}`) % groupOrder
   const prior: string[] = []
   for (let round = 0; round < 2; round++) {
     for (const index of [0, 1]) {
       const col = columns.nth(index)
       await expect(col.locator('.wire-size')).toHaveText(['65 bytes', '65 bytes', '32 bytes', '32 bytes'])
       const transcript = bytes(await col.locator('.tt-dump code').textContent())
+      if (index === 1) {
+        expect(transcript.readBigUInt64LE(transcript.length - 40)).toBe(32n)
+        expect(BigInt(`0x${transcript.subarray(-32).toString('hex')}`)).toBe(expectedW0)
+      }
       const digest = createHash('sha256').update(transcript).digest()
       const expected = index === 0
         ? digest.subarray(0, 16)
@@ -94,6 +107,8 @@ test('the registration comparison distinguishes exposed client and server roles'
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('.')
   const table = page.locator('#comparison .cmp-table')
+  await expect(table).toContainText('The client can derive w0 and w1 from the password for login.')
+  await expect(table).toContainText('The registration record sent to the verifier contains w0 and L.')
   await expect(table).toContainText('The stolen record exposes the verifier role')
   await expect(table).toContainText('does not directly provide the client credential')
   await expect(table).toContainText('Server impersonation also depends on exposure of the server authentication key')

@@ -124,7 +124,7 @@ export function buildGoodDayPanel(): HTMLElement {
       ]),
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2+ · augmented' }),
-        el('p', { class: 'goodday-sub', text: 'Client holds w0 & w1; server holds w0 & L.' }),
+        el('p', { class: 'goodday-sub', text: 'The client derives w0 and w1 from the classroom password. The verifier uses its registration record (w0, L).' }),
         el('p', { class: 'goodday-sub', text: 'RFC 9383 §3.3 has the verifier send confirmV first. The prover verifies it before sending confirmP.' }),
         el('div', { class: 'wire' }, [
           wireRow('client → server (shareP)', encodePoint(r3.shareP), 'masked DH share: x·P + w0·M'),

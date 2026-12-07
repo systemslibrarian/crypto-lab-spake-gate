@@ -35,7 +35,7 @@ function pwInput(pw: string, idProver: string, idVerifier: string): Uint8Array {
 
 /**
  * SPAKE2 (balanced): w = PBKDF2(pw, ...) mod the P-256 group order.
- * A single scalar. This is exactly what a SPAKE2 server must store.
+ * A single scalar. Both participants need this credential for the exchange.
  */
 export function deriveSpake2W(
   pw: string,
@@ -61,7 +61,8 @@ export interface Spake2PlusHalves {
  * SPAKE2+ (augmented) registration halves.
  * PBKDF2 output is split into w0s || w1s, each reduced modulo the P-256 group
  * order (RFC 9383 §3.2).
- * The server keeps w0 and L=w1·P; the client keeps w0 and w1.
+ * The verifier stores w0 and L=w1·P. The prover can derive both scalars
+ * from the password before each exchange.
  */
 export function deriveSpake2PlusHalves(
   pw: string,

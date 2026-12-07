@@ -34,7 +34,7 @@ const COLS: Col[] = [
     onCompromise:
       'The stolen record exposes the verifier role and permits offline password guessing. The record does not directly provide the client credential.',
     compromiseClass: 'is-mid',
-    registration: 'Asymmetric — the client keeps w1; the server never sees it.',
+    registration: 'The client can derive w0 and w1 from the password for login. The registration record sent to the verifier contains w0 and L.',
     authentication: 'Two masked shares and a confirmation from each participant. Both compute V locally for the transcript.',
   },
   {

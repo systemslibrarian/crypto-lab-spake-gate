@@ -1,8 +1,8 @@
 // SPAKE2+ — the AUGMENTED PAKE (RFC 9383), hand-rolled.
 //
-// Registration splits the password into two scalars:
+// Registration derives two scalars from the password:
 //   w0  — a "verifier half" the server keeps in the clear.
-//   w1  — a "prover half" only the client keeps.
+//   w1  — a scalar used by the prover. The verifier record contains L = w1·P.
 // The server also stores L = w1·P (a public point), NOT w1 itself.
 //
 // The two protocols use different transcripts and key schedules.
