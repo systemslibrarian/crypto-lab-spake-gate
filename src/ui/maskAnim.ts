@@ -125,7 +125,7 @@ function node(
 }
 
 export function buildMaskAnimation(): HTMLElement {
-  let run: Spake2Result = fresh()
+  let run: Spake2Result | null = fresh()
   let stepIdx = 0
 
   function fresh(): Spake2Result {
@@ -172,9 +172,25 @@ export function buildMaskAnimation(): HTMLElement {
     text: '↻ Fresh ephemerals (x, y)',
   })
 
+  const sampleStatus = el('p', { class: 'scope-note', role: 'status', 'aria-live': 'polite' })
+
   function render(): void {
-    const step = STEPS[stepIdx]
     svg.textContent = ''
+    svg.setAttribute('aria-hidden', String(run === null))
+    restart.disabled = run === null
+    if (run === null) {
+      stepTitle.textContent = 'No current sample'
+      stepBody.textContent = ''
+      observerBox.textContent = ''
+      observerBox.hidden = true
+      hexRows.textContent = ''
+      kCompare.textContent = ''
+      counter.textContent = ''
+      prev.disabled = true
+      next.disabled = true
+      return
+    }
+    const step = STEPS[stepIdx]
 
     // schematic curve backdrop (explicitly labeled illustrative)
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
@@ -314,8 +330,14 @@ export function buildMaskAnimation(): HTMLElement {
     render()
   })
   reroll.addEventListener('click', () => {
-    run = fresh()
-    stepIdx = 0 // re-roll returns to step 1 so you watch the NEW share get masked
+    try {
+      run = fresh()
+      sampleStatus.textContent = ''
+    } catch {
+      run = null
+      sampleStatus.textContent = 'No new mask sample was created. Use Fresh ephemerals to try again.'
+    }
+    stepIdx = 0
     render()
   })
 
@@ -344,6 +366,7 @@ export function buildMaskAnimation(): HTMLElement {
       restart,
       reroll,
     ]),
+    sampleStatus,
   ])
 
   render()

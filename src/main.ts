@@ -68,7 +68,7 @@ function jargon(term: string, def: string): HTMLElement {
 const scoping = el('section', { id: 'scope', class: 'card scoping-card', 'aria-labelledby': 'scope-h' }, [
   el('h2', { id: 'scope-h', class: 'section-title', text: 'Honest scope' }),
   el('ul', { class: 'scoping-list', role: 'list' }, [
-    el('li', { role: 'listitem', html: '<strong>Real crypto.</strong> SPAKE2 and SPAKE2+ are hand-rolled over real P-256 (group ops via @noble/curves, pinned at ^2.4.0 — later than its latest audit, “at version 2.3.0, in Aug 2026, by Trail of Bits”) and pass the RFC 9382 and RFC 9383 known-answer test vectors bit-for-bit.' }),
+    el('li', { role: 'listitem', html: '<strong>Real crypto.</strong> SPAKE2 and SPAKE2+ are hand-rolled over real P-256 (group ops via @noble/curves, pinned at ^2.4.0 — later than its latest audit, “at version 2.3.0, in Aug 2026, by Trail of Bits”). The panel below checks one share and one confirmation MAC from each RFC example.' }),
     el('li', { role: 'listitem', html: '<strong>Not production.</strong> This is a teaching demo. Everything runs in your browser tab, in memory; nothing is persisted or sent anywhere.' }),
     el('li', { role: 'listitem', html: '<strong>What’s simplified.</strong> The honest walkthrough uses a fixed teaching salt and 2,000 PBKDF2-HMAC-SHA-256 iterations. Each protocol profile sets its own salt and iteration requirements. For example, Matter Core 1.3 specifies a random salt per device and allows 1,000–100,000 iterations.' }),
     el('li', { role: 'listitem', html: '<strong>What it does NOT prove.</strong> It does not prove SPAKE2+ (or OPAQUE) makes leaks harmless — a weak password still falls to offline guessing. Augmentation buys work, not immunity.' }),

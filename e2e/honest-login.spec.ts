@@ -145,6 +145,7 @@ test('the opening lesson distinguishes passive observation from profile-specific
   const scope = page.locator('#scope')
   await scope.getByText('Show the four live known-answer checks', { exact: true }).click()
   await expect(scope.locator('.kat-row.ok')).toHaveCount(4)
+  await expect(scope).toContainText('checks one share and one confirmation MAC from each RFC example.')
   await expect(scope.locator('.kat-details')).toContainText('The RFC examples start with password-derived scalars already supplied.')
   await expect(scope.locator('.kat-details')).toContainText('These checks cover the displayed shares and MACs. Password setup and peer verification are separate steps.')
 
@@ -183,4 +184,36 @@ test('a failed fresh exchange clears old evidence and allows retry', async ({ pa
   const scan = await new AxeBuilder({ page }).include('.goodday')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
   expect(scan.violations).toEqual([])
+})
+
+test('a failed fresh mask sample clears the previous shared point and supports retry', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('./#mask')
+  const mask = page.locator('#mask')
+  const next = mask.getByRole('button', { name: /Next/ })
+  const fresh = mask.getByRole('button', { name: /Fresh ephemerals/ })
+  for (let i = 0; i < 4; i++) await next.press('Enter')
+  await expect(mask.locator('.k-compare')).toContainText('same shared point K')
+  await page.evaluate(() => {
+    const random = crypto.getRandomValues.bind(crypto)
+    crypto.getRandomValues = () => {
+      crypto.getRandomValues = random
+      throw new DOMException('Classroom randomness unavailable', 'OperationError')
+    }
+  })
+  await fresh.press('Enter')
+  await expect(mask.getByRole('status').filter({ hasText: 'No new mask sample was created' })).toBeVisible()
+  await expect(mask.locator('.k-compare')).toBeEmpty()
+  await expect(mask.locator('.hex-rows')).toBeEmpty()
+  await expect(next).toBeDisabled()
+  await expect(fresh).toBeFocused()
+  const { violations } = await new AxeBuilder({ page }).include('#mask')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  expect(violations).toEqual([])
+  await fresh.press('Enter')
+  await expect(mask.locator('.step-counter')).toHaveText('Step 1 of 5')
+  await expect(next).toBeEnabled()
+  await expect(mask.locator('.k-compare')).toBeEmpty()
+  expect(errors).toEqual([])
 })
