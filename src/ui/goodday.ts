@@ -79,7 +79,7 @@ export function buildGoodDayPanel(): HTMLElement {
     'aria-live': 'polite',
   })
 
-  function render(): void {
+  function renderExchanges(): void {
     // Same password, both protocols.
     const w = deriveSpake2W(PW, ID_SERVER, ID_CLIENT, SALT, DEMO_PBKDF2_ITERS)
     const { w0, w1 } = deriveSpake2PlusHalves(PW, ID_CLIENT, ID_SERVER, SALT, DEMO_PBKDF2_ITERS)
@@ -97,7 +97,6 @@ export function buildGoodDayPanel(): HTMLElement {
 
     const eq = (a: Point, b: Point) => bytesEqual(encodePoint(a), encodePoint(b))
 
-    columns.textContent = ''
     columns.append(
       el('div', { class: 'goodday-col' }, [
         el('h3', { class: 'col-title', text: 'SPAKE2 · balanced' }),
@@ -149,13 +148,23 @@ export function buildGoodDayPanel(): HTMLElement {
       ]),
     )
 
-    takeaway.textContent = ''
     takeaway.append(
       el('span', { class: 'takeaway-tag', text: 'COMPARE THE EXCHANGES' }),
       el('p', {
         text: `Each exchange has two 65-byte shares and two 32-byte confirmation MACs in this profile. The session key stays with the participants. SPAKE2 produces a ${r2.Ke.length}-byte Ke and SPAKE2+ produces a ${r3.Kshared.length}-byte K_shared. Run again to see the values change while the lengths stay the same.`,
       }),
     )
+  }
+
+  function render(): void {
+    columns.replaceChildren()
+    takeaway.replaceChildren()
+    try {
+      renderExchanges()
+    } catch {
+      columns.replaceChildren()
+      takeaway.textContent = 'The fresh exchange could not be computed. Try “Compute a fresh exchange” again.'
+    }
   }
 
   runBtn.addEventListener('click', render)

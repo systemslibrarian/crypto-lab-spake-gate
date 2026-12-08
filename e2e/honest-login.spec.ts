@@ -157,3 +157,30 @@ test('the opening lesson distinguishes passive observation from profile-specific
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(violations).toEqual([])
 })
+
+test('a failed fresh exchange clears old evidence and allows retry', async ({ page }) => {
+  await page.goto('./#goodday')
+  const panel = page.locator('.goodday')
+  const run = panel.getByRole('button', { name: /Compute a fresh exchange/ })
+  const status = panel.getByRole('status')
+  await expect(panel.locator('.sess-key')).toHaveCount(2)
+  await page.evaluate(() => {
+    const random = crypto.getRandomValues.bind(crypto)
+    crypto.getRandomValues = () => {
+      crypto.getRandomValues = random
+      throw new DOMException('Classroom randomness unavailable', 'OperationError')
+    }
+  })
+
+  await run.press('Enter')
+  await expect(status).toContainText('The fresh exchange could not be computed.')
+  await expect(panel.locator('.goodday-col')).toHaveCount(0)
+  await expect(run).toBeFocused()
+
+  await run.press('Enter')
+  await expect(panel.locator('.sess-key')).toHaveCount(2)
+  await expect(status).not.toContainText('The fresh exchange could not be computed.')
+  const scan = await new AxeBuilder({ page }).include('.goodday')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+  expect(scan.violations).toEqual([])
+})
