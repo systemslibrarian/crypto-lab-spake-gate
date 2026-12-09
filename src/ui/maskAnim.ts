@@ -58,7 +58,7 @@ const STEPS: Step[] = [
   {
     title: '2 · She blinds it with the password',
     body:
-      'w is derived from the password (PBKDF2-SHA256 over “correct-horse-battery-staple”, reduced mod the group order). Alice adds the mask w·M to her share: pA = X + w·M. The addition is real point addition on P-256.',
+      'This example gives PBKDF2-HMAC-SHA-256 three length-prefixed UTF-8 fields for the classroom password, client identity and server identity. It uses the fixed teaching salt “mask-panel-salt” and 2,000 iterations. The 48 output bytes are interpreted as an integer and reduced modulo the group order to get w. Alice adds the mask w·M to her share: pA = X + w·M on P-256.',
     show: new Set(['X', 'maskA', 'pA']),
     observer: false,
   },

@@ -92,6 +92,12 @@ test('the mask walkthrough distinguishes one share, the full exchange, and the s
   const mask = page.locator('#mask')
   const next = mask.getByRole('button', { name: /Next/ })
   await next.click()
+  await expect(mask.locator('.step-body')).toContainText('length-prefixed UTF-8 fields for the classroom password, client identity and server identity')
+  await expect(mask.locator('.step-body')).toContainText('fixed teaching salt “mask-panel-salt”')
+  const maskHex = await mask.locator('.hex-row').filter({ hasText: 'w·M (mask)' })
+    .getByRole('button').getAttribute('title')
+  // Independent PBKDF2-HMAC-SHA-256 and affine P-256 calculation for the fixed classroom inputs.
+  expect(maskHex?.split('\n')[0]).toBe('045ef48f470a81463142d61ff982664b602217c7c8cf7e6c4ece909fd5a0629db2cdd51efd992bafe36fd9a18ac0f7882a365f92cee5f5e8fcde3313708adc8de3')
   await next.click()
   await expect(mask.locator('.observer-box')).toBeVisible()
   await expect(mask.locator('.observer-box')).toContainText('Public share shown at this step')
