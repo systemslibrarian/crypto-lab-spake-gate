@@ -29,6 +29,8 @@ test('two honest exchanges derive their own keys from fresh transcripts', async 
     return [length, data]
   }))
   const groupOrder = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n
+  const balanced = pbkdf2Sync(kdfInput, 'good-day-salt', 2000, 48, 'sha256')
+  const expectedW = BigInt(`0x${balanced.toString('hex')}`) % groupOrder
   const firstHalf = pbkdf2Sync(kdfInput, 'good-day-salt', 2000, 80, 'sha256').subarray(0, 40)
   const expectedW0 = BigInt(`0x${firstHalf.toString('hex')}`) % groupOrder
   const prior: string[] = []
@@ -37,10 +39,8 @@ test('two honest exchanges derive their own keys from fresh transcripts', async 
       const col = columns.nth(index)
       await expect(col.locator('.wire-size')).toHaveText(['65 bytes', '65 bytes', '32 bytes', '32 bytes'])
       const transcript = bytes(await col.locator('.tt-dump code').textContent())
-      if (index === 1) {
-        expect(transcript.readBigUInt64LE(transcript.length - 40)).toBe(32n)
-        expect(BigInt(`0x${transcript.subarray(-32).toString('hex')}`)).toBe(expectedW0)
-      }
+      expect(transcript.readBigUInt64LE(transcript.length - 40)).toBe(32n)
+      expect(BigInt(`0x${transcript.subarray(-32).toString('hex')}`)).toBe(index === 0 ? expectedW : expectedW0)
       const digest = createHash('sha256').update(transcript).digest()
       const expected = index === 0
         ? digest.subarray(0, 16)

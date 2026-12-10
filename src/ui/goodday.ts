@@ -81,7 +81,7 @@ export function buildGoodDayPanel(): HTMLElement {
 
   function renderExchanges(): void {
     // Same password, both protocols.
-    const w = deriveSpake2W(PW, ID_SERVER, ID_CLIENT, SALT, DEMO_PBKDF2_ITERS)
+    const w = deriveSpake2W(PW, ID_CLIENT, ID_SERVER, SALT, DEMO_PBKDF2_ITERS)
     const { w0, w1 } = deriveSpake2PlusHalves(PW, ID_CLIENT, ID_SERVER, SALT, DEMO_PBKDF2_ITERS)
 
     const r2 = spake2Run({ idA: ID_CLIENT, idB: ID_SERVER, w, x: randomScalar(), y: randomScalar() })
@@ -176,7 +176,7 @@ export function buildGoodDayPanel(): HTMLElement {
   })
   const setup = el('p', {
     class: 'goodday-sub',
-    text: `Both examples use one fixed password, a fixed teaching salt and ${DEMO_PBKDF2_ITERS.toLocaleString('en-US')} PBKDF2-HMAC-SHA-256 iterations. The setup scalars stay fixed while rerunning samples new ephemeral scalars for each handshake.`,
+    text: `Both examples use one fixed password, a fixed teaching salt and ${DEMO_PBKDF2_ITERS.toLocaleString('en-US')} PBKDF2-HMAC-SHA-256 iterations. This teaching profile feeds PBKDF2 the length-prefixed UTF-8 password, client identity and server identity in that order. It reduces 48 output bytes to w for SPAKE2 and splits 80 output bytes into two 40-byte values before reducing them to w0 and w1 for SPAKE2+. The setup scalars stay fixed while rerunning samples new ephemeral scalars for each handshake.`,
   })
   root.append(scope, setup, runBtn, columns, takeaway)
   return root
