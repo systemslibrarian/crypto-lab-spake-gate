@@ -51,7 +51,7 @@ const intro = el('section', { id: 'intro', class: 'card intro-card', 'aria-label
   }),
   el('div', { class: 'jargon' }, [
     jargon('Balanced', 'Both parties hold the same secret (here, the scalar w). SPAKE2 is balanced.'),
-    jargon('Augmented', 'The server holds a one-way verifier, not the secret itself. SPAKE2+ is augmented.'),
+    jargon('Augmented', 'In SPAKE2+, the server stores a registration record containing the secret scalar w0 and the point L. The client also derives w1 from the password.'),
     jargon('w / w0 / w1', 'Scalars derived from the password. SPAKE2 uses one (w). SPAKE2+ splits into w0 (server + client) and w1 (client only).'),
     jargon('Offline dictionary attack', 'Guessing passwords locally against a stolen verifier, as fast as your hardware allows — no server involved.'),
   ]),
