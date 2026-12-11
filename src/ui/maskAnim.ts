@@ -125,7 +125,7 @@ function node(
 }
 
 export function buildMaskAnimation(): HTMLElement {
-  let run: Spake2Result | null = fresh()
+  let run: Spake2Result | null = null
   let stepIdx = 0
 
   function fresh(): Spake2Result {
@@ -329,7 +329,7 @@ export function buildMaskAnimation(): HTMLElement {
     stepIdx = 0
     render()
   })
-  reroll.addEventListener('click', () => {
+  function createSample(): void {
     try {
       run = fresh()
       sampleStatus.textContent = ''
@@ -339,7 +339,8 @@ export function buildMaskAnimation(): HTMLElement {
     }
     stepIdx = 0
     render()
-  })
+  }
+  reroll.addEventListener('click', createSample)
 
   const wrap = el('div', { class: 'mask-anim' }, [
     el('div', { class: 'mask-grid' }, [
@@ -369,6 +370,6 @@ export function buildMaskAnimation(): HTMLElement {
     sampleStatus,
   ])
 
-  render()
+  createSample()
   return wrap
 }

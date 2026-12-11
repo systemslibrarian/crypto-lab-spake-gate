@@ -223,3 +223,43 @@ test('a failed fresh mask sample clears the previous shared point and supports r
   await expect(mask.locator('.k-compare')).toBeEmpty()
   expect(errors).toEqual([])
 })
+
+test('an unavailable first mask sample leaves the lesson usable', async ({ page }) => {
+  await page.addInitScript(() => {
+    const random = crypto.getRandomValues.bind(crypto)
+    let scalarDraws = 0
+    crypto.getRandomValues = (bytes) => {
+      if (bytes?.byteLength === 48 && ++scalarDraws === 6) {
+        // The curve check draws once, then the two honest exchanges draw twice each.
+        // Refuse the first draw for the mask sample.
+        throw new DOMException('Classroom randomness unavailable', 'OperationError')
+      }
+      return random(bytes)
+    }
+  })
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('./#mask')
+  await expect(page.getByRole('heading', { name: 'SPAKE Gate', exact: true })).toBeVisible()
+  await expect(page.locator('#goodday .sess-key')).toHaveCount(2)
+  await expect(page.locator('#matter')).toBeAttached()
+
+  const mask = page.locator('#mask')
+  const next = mask.getByRole('button', { name: /Next/ })
+  const fresh = mask.getByRole('button', { name: /Fresh ephemerals/ })
+  await expect(mask.getByText('No current sample', { exact: true })).toBeVisible()
+  await expect(mask.getByRole('status').filter({ hasText: 'No new mask sample was created' })).toBeVisible()
+  await expect(mask.locator('.hex-rows')).toBeEmpty()
+  await expect(mask.locator('.k-compare')).toBeEmpty()
+  await expect(next).toBeDisabled()
+  const { violations } = await new AxeBuilder({ page }).include('#mask')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  expect(violations).toEqual([])
+
+  await fresh.press('Enter')
+  await expect(fresh).toBeFocused()
+  await expect(mask.locator('.step-counter')).toHaveText('Step 1 of 5')
+  await expect(next).toBeEnabled()
+  await expect(mask.locator('.k-compare')).toBeEmpty()
+  expect(errors).toEqual([])
+})
