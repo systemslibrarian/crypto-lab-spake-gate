@@ -157,10 +157,14 @@ export function buildGoodDayPanel(): HTMLElement {
   }
 
   function render(): void {
+    const openTranscripts = Array.from(columns.querySelectorAll('details'), details => details.open)
     columns.replaceChildren()
     takeaway.replaceChildren()
     try {
       renderExchanges()
+      columns.querySelectorAll('details').forEach((details, index) => {
+        details.open = openTranscripts[index] ?? false
+      })
     } catch {
       columns.replaceChildren()
       takeaway.textContent = 'The fresh exchange could not be computed. Try “Compute a fresh exchange” again.'

@@ -59,7 +59,19 @@ test('two honest exchanges derive their own keys from fresh transcripts', async 
       if (round > 0) expect(key).not.toBe(prior[index])
       prior[index] = key
     }
-    if (round === 0) await page.getByRole('button', { name: /Compute a fresh exchange/ }).click()
+    if (round === 0) {
+      const balanced = columns.nth(0).locator('details')
+      const augmented = columns.nth(1).locator('details')
+      const transcriptBefore = await balanced.locator('.tt-dump code').textContent()
+      const run = page.getByRole('button', { name: /Compute a fresh exchange/ })
+      await balanced.locator('summary').press('Enter')
+      await expect(balanced).toHaveJSProperty('open', true)
+      await run.press('Enter')
+      await expect(run).toBeFocused()
+      await expect(balanced).toHaveJSProperty('open', true)
+      await expect(augmented).toHaveJSProperty('open', false)
+      await expect(balanced.locator('.tt-dump code')).not.toHaveText(transcriptBefore!)
+    }
   }
   const { violations } = await new AxeBuilder({ page }).include('.goodday')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
