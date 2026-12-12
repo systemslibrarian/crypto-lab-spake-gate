@@ -10,6 +10,10 @@ test('two honest exchanges derive their own keys from fresh transcripts', async 
   await expect(page.locator('.goodday')).toContainText('fixed teaching salt')
   await expect(page.locator('.goodday')).toContainText('rerunning samples new ephemeral scalars')
   await expect(page.locator('#matter')).toContainText('1,000–100,000 iterations')
+  await expect(page.locator('#matter')).toContainText('when the commissioner indicates it does not already have them')
+  await expect(page.locator('#matter')).toContainText('16-byte intermediate Ke')
+  await expect(page.locator('#matter')).toContainText('The 32-byte K_shared in the classroom exchange')
+  await expect(page.locator('#matter')).toContainText('Device attestation follows initial PASE setup, and operational CASE uses certificates.')
   await expect(page.locator('.goodday')).toContainText('does not send or verify a received MAC')
   await expect(page.locator('.goodday')).toContainText('each peer must verify the other peer’s confirmation')
   await expect(columns.nth(0)).toContainText('RFC 9382 §3.1 shows A sending cA first and B replying with cB')
@@ -73,7 +77,7 @@ test('two honest exchanges derive their own keys from fresh transcripts', async 
       await expect(balanced.locator('.tt-dump code')).not.toHaveText(transcriptBefore!)
     }
   }
-  const { violations } = await new AxeBuilder({ page }).include('.goodday')
+  const { violations } = await new AxeBuilder({ page }).include('.goodday').include('#matter')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(violations).toEqual([])
 })

@@ -54,7 +54,7 @@ Type a password, steal both databases, and run the offline attack. Everything ru
 
 ## Real-World Usage
 
-- **Matter** uses SPAKE2+ in PASE with the setup passcode carried in the onboarding payload. Thread can carry Matter traffic and has its own network-commissioning procedure. See [Matter Core 1.3](https://csa-iot.org/wp-content/uploads/2024/05/matter-1-3-core-specification.pdf), §§4.14 and 5.1.
+- **Matter** uses SPAKE2+ in PASE with the setup passcode carried in the onboarding payload. The device sends the salt and iteration count if the commissioner reports it lacks them. Matter 1.3 derives PASE traffic keys from a 16-byte intermediate `Ke`. The classroom RFC 9383 exchange shows a 32-byte `K_shared`. PASE sets up the commissioning channel before device attestation. Operational CASE uses certificates. Thread can carry Matter traffic and has its own network-commissioning procedure. See [Matter Core 1.3](https://csa-iot.org/wp-content/uploads/2024/05/matter-1-3-core-specification.pdf), §§3.10.4, 4.14 and 5.5.2.
 - **SPAKE2** is used in some symmetric device-pairing and Kerberos-adjacent contexts where both sides share the secret.
 - **OPAQUE** (RFC 9807) uses a blinded OPRF evaluation followed by client-side stretching of the OPRF output. During credential recovery the client verifies the envelope before relying on the recovered credentials. See [RFC 9807 §§5.2.3 and 6.3.3](https://www.rfc-editor.org/rfc/rfc9807.html#section-5.2.3) and the sibling demo.
 
