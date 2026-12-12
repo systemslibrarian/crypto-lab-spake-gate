@@ -34,7 +34,7 @@ before treating the exchange as complete. The panel computes group elements for 
 
 ## When to Use It
 
-- **Use SPAKE2+** when a server authenticates users by password and you want a stolen registration record to withhold the client credential — e.g. Matter PASE or an augmented login where you cannot assume the server is never breached.
+- **Use SPAKE2+** for an augmented exchange in which the verifier record does not directly contain the client credential. Protect that record because disclosure can still permit offline password guessing. Matter PASE specifies its own SPAKE2+ profile.
 - **Use SPAKE2** only when both endpoints legitimately share the secret and neither is a persistent, breachable store of many users' passwords (e.g. a symmetric pairing between two devices you control).
 - **Do NOT use SPAKE2** as a server-side password-authentication scheme for many users. A single database leak is total account takeover with no cracking step. This is the failure the demo exists to show.
 - **Do NOT treat any PAKE as a substitute for a strong password.** A compromise can permit offline guessing. Use a password or passcode policy appropriate to the deployment.
@@ -56,7 +56,7 @@ Type a password, steal both databases, and run the offline attack. Everything ru
 
 - **Matter** uses SPAKE2+ in PASE with the setup passcode carried in the onboarding payload. Thread can carry Matter traffic and has its own network-commissioning procedure. See [Matter Core 1.3](https://csa-iot.org/wp-content/uploads/2024/05/matter-1-3-core-specification.pdf), §§4.14 and 5.1.
 - **SPAKE2** is used in some symmetric device-pairing and Kerberos-adjacent contexts where both sides share the secret.
-- **OPAQUE** (RFC 9807) is the OPRF-based augmented aPAKE for password logins where the server should never see the password at all — see the sibling demo.
+- **OPAQUE** (RFC 9807) uses a blinded OPRF evaluation followed by client-side stretching of the OPRF output. During credential recovery the client verifies the envelope before relying on the recovered credentials. See [RFC 9807 §§5.2.3 and 6.3.3](https://www.rfc-editor.org/rfc/rfc9807.html#section-5.2.3) and the sibling demo.
 
 ## How to Run Locally
 

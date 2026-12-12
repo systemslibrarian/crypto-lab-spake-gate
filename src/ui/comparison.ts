@@ -45,8 +45,8 @@ const COLS: Col[] = [
     onCompromise:
       'Exposed OPRF and client records enable offline password guessing. Server impersonation also depends on exposure of the server authentication key.',
     compromiseClass: 'is-good',
-    registration: 'OPRF-blinded — the password is stretched with a key only the server holds.',
-    authentication: 'OPRF evaluation → envelope decryption → an authenticated key exchange.',
+    registration: 'The server evaluates a blinded input using its OPRF key. The client obtains the OPRF output, then applies the configured stretching function locally.',
+    authentication: 'The client recovers its credentials and verifies the envelope, then completes an authenticated key exchange.',
   },
 ]
 
