@@ -18,7 +18,7 @@ With the same password, the two participants in each exchange agree on their own
 
 [RFC 9383 §§3.2–3.4](https://www.rfc-editor.org/rfc/rfc9383.html#section-3.2) specifies the registration record and the inputs for each role. This lesson’s dictionary result concerns the client role.
 
-The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256 (the elliptic-curve group and hash primitives come from [`@noble/curves`](https://github.com/paulmillr/noble-curves) and `@noble/hashes`, pinned at `^2.4.0` — later than either audit: curves records "at version 2.3.0, in Aug 2026, by [Trail of Bits]" and hashes "at version 1.0.0, in Jan 2022, independently, by [Cure53]", so the RFC 9382 and RFC 9383 vectors below are the check that does not rest on an audit). The M/N masking — the actual teaching subject — is written out in full so you can read it. **This is a teaching demo, not production crypto.**
+The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256. The elliptic-curve group and hash primitives come from [`@noble/curves`](https://github.com/paulmillr/noble-curves) and `@noble/hashes`. The manifest declares the `^2.4.0` range for both packages. The [lockfile](package-lock.json) selects their exact versions for `npm ci`. Both packages cite audits of earlier versions. Curves records an audit "at version 2.3.0, in Aug 2026, by [Trail of Bits]" and hashes records one "at version 1.0.0, in Jan 2022, independently, by [Cure53]". The RFC 9382 and RFC 9383 vectors below check specific computations in this build. The M/N masking is written out in full so you can read it. **This is a teaching demo, not production crypto.**
 
 ## Exhibits
 

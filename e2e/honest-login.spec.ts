@@ -178,6 +178,8 @@ test('the opening lesson distinguishes passive observation from profile-specific
   await scope.getByText('Show the four live known-answer checks', { exact: true }).click()
   await expect(scope.locator('.kat-row.ok')).toHaveCount(4)
   await expect(scope).toContainText('checks one share and one confirmation MAC from each RFC example.')
+  await expect(scope).toContainText('declares the ^2.4.0 range')
+  await expect(scope).toContainText('the lockfile selects the exact version used for the build')
   await expect(scope.locator('.kat-details')).toContainText('The RFC examples start with password-derived scalars already supplied.')
   await expect(scope.locator('.kat-details')).toContainText('These checks cover the displayed shares and MACs. Password setup and peer verification are separate steps.')
 
