@@ -49,35 +49,35 @@ interface Step {
 
 const STEPS: Step[] = [
   {
-    title: '1 · Alice computes a real Diffie–Hellman share',
+    title: 'Alice computes a real Diffie–Hellman share',
     body:
       'She picks a fresh secret scalar x and computes X = x·P on the real P-256 curve. This is an ordinary DH share — no password involved yet.',
     show: new Set(['X']),
     observer: false,
   },
   {
-    title: '2 · She blinds it with the password',
+    title: 'She blinds it with the password',
     body:
       'This example gives PBKDF2-HMAC-SHA-256 three length-prefixed UTF-8 fields for the classroom password, client identity and server identity. It uses the fixed teaching salt “mask-panel-salt” and 2,000 iterations. The 48 output bytes are interpreted as an integer and reduced modulo the group order to get w. Alice adds the mask w·M to her share: pA = X + w·M on P-256.',
     show: new Set(['X', 'maskA', 'pA']),
     observer: false,
   },
   {
-    title: '3 · Alice sends her masked share pA',
+    title: 'Alice sends her masked share pA',
     body:
       'This step shows one message, pA. The password-derived mask shifts X by a fixed group element. This demo samples a nonzero secret scalar, so the shifted share is not exactly uniform over all curve points. Password protection depends on the full protocol and its assumptions.',
     show: new Set(['pA']),
     observer: true,
   },
   {
-    title: '4 · Bob, who also knows w, unmasks it',
+    title: 'Bob, who also knows w, unmasks it',
     body:
       'Bob subtracts the mask: pA − w·M = X. The blinding vanishes for anyone holding w, and Bob recovers Alice’s true DH share.',
     show: new Set(['pA', 'maskA', 'recovered']),
     observer: false,
   },
   {
-    title: '5 · Both sides compute the same shared point',
+    title: 'Both sides compute the same shared point',
     body:
       'Each side finishes the Diffie–Hellman and derives the same shared point K — computed independently and compared byte-for-byte below.',
     show: new Set(['X', 'K']),
@@ -163,6 +163,11 @@ export function buildMaskAnimation(): HTMLElement {
   // disabled. Hiding it from the accessibility tree removed real information
   // rather than a decorative glyph.
   const counter = el('span', { class: 'step-counter' })
+  const stepStatus = el('span', {
+    class: 'sr-only step-announcement',
+    role: 'status',
+    'aria-atomic': 'true',
+  })
   const prev = el('button', { class: 'btn', type: 'button', text: '‹ Back' })
   const next = el('button', { class: 'btn btn-primary', type: 'button', text: 'Next ›' })
   const restart = el('button', { class: 'btn', type: 'button', text: '↺ Start over' })
@@ -186,6 +191,7 @@ export function buildMaskAnimation(): HTMLElement {
       hexRows.textContent = ''
       kCompare.textContent = ''
       counter.textContent = ''
+      stepStatus.textContent = ''
       prev.disabled = true
       next.disabled = true
       return
@@ -244,9 +250,11 @@ export function buildMaskAnimation(): HTMLElement {
     if (s.has('recovered')) svg.append(node(run.X, 'x recovered', 'recovered X'))
     if (s.has('K')) svg.append(node(run.K, 'k', 'K (shared)'))
 
-    stepTitle.textContent = step.title
+    const progress = `Step ${stepIdx + 1} of ${STEPS.length}`
+    stepTitle.textContent = `${stepIdx + 1} · ${step.title}`
     stepBody.textContent = step.body
-    counter.textContent = `Step ${stepIdx + 1} of ${STEPS.length}`
+    counter.textContent = progress
+    stepStatus.textContent = `${progress}. ${step.title}.`
 
     // observer view
     observerBox.textContent = ''
@@ -367,6 +375,7 @@ export function buildMaskAnimation(): HTMLElement {
       restart,
       reroll,
     ]),
+    stepStatus,
     sampleStatus,
   ])
 
