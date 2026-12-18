@@ -188,7 +188,7 @@ export function buildCompromisePanel(): HTMLElement {
       ]),
       el('p', {
         class: 'store-note',
-        text: 'w0 verifies a login; L = w1·P is public. Neither reveals w1, so neither can impersonate the client.',
+        text: 'The server uses both w0 and L = w1·P as its verifier record. Protect both values. The client uses the scalar w1, which the record does not directly contain.',
       }),
     )
   }
