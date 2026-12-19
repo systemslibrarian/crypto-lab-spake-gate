@@ -200,11 +200,16 @@ test('the opening lesson distinguishes passive observation from profile-specific
 })
 
 test('a failed fresh exchange clears old evidence and allows retry', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./#goodday')
   const panel = page.locator('.goodday')
   const run = panel.getByRole('button', { name: /Compute a fresh exchange/ })
   const status = panel.getByRole('status')
+  const transcripts = panel.locator('.goodday-col details')
   await expect(panel.locator('.sess-key')).toHaveCount(2)
+  await transcripts.nth(1).locator('summary').press('Enter')
+  await expect(transcripts.nth(1)).toHaveAttribute('open', '')
+  const prior = await transcripts.nth(1).locator('.tt-dump code').textContent()
   await page.evaluate(() => {
     const random = crypto.getRandomValues.bind(crypto)
     crypto.getRandomValues = () => {
@@ -221,6 +226,10 @@ test('a failed fresh exchange clears old evidence and allows retry', async ({ pa
   await run.press('Enter')
   await expect(panel.locator('.sess-key')).toHaveCount(2)
   await expect(status).not.toContainText('The fresh exchange could not be computed.')
+  await expect(transcripts.nth(0)).not.toHaveAttribute('open')
+  await expect(transcripts.nth(1)).toHaveAttribute('open', '')
+  await expect(transcripts.nth(1).locator('.tt-dump code')).not.toHaveText(prior!)
+  await expect(run).toBeFocused()
   const scan = await new AxeBuilder({ page }).include('.goodday')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
   expect(scan.violations).toEqual([])

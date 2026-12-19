@@ -156,8 +156,13 @@ export function buildGoodDayPanel(): HTMLElement {
     )
   }
 
+  let openTranscripts: boolean[] = []
+
   function render(): void {
-    const openTranscripts = Array.from(columns.querySelectorAll('details'), details => details.open)
+    const transcripts = columns.querySelectorAll('details')
+    if (transcripts.length > 0) {
+      openTranscripts = Array.from(transcripts, details => details.open)
+    }
     columns.replaceChildren()
     takeaway.replaceChildren()
     try {
