@@ -5,6 +5,9 @@ import AxeBuilder from '@axe-core/playwright'
 test('two honest exchanges derive their own keys from fresh transcripts', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./#goodday')
+  await expect(page.getByRole('heading', { name: 'An honest exchange with each protocol' })).toBeVisible()
+  await expect(page.locator('#goodday')).toContainText('Both examples use the same fixed classroom password.')
+  await expect(page.getByRole('button', { name: /Compute a fresh exchange/ })).toBeVisible()
   const columns = page.locator('.goodday-col')
   await expect(page.locator('.goodday')).toContainText('2,000 PBKDF2-HMAC-SHA-256 iterations')
   await expect(page.locator('.goodday')).toContainText('fixed teaching salt')

@@ -79,8 +79,8 @@ scoping.append(buildKatPanel())
 // section builders
 const goodday = section(
   'goodday',
-  'An honest login with each protocol',
-  'Register one password on a balanced server and an augmented one, then run an honest login on each. Compare the two shares, both confirmations and the session key in each column.',
+  'An honest exchange with each protocol',
+  'Both examples use the same fixed classroom password. Choose Compute a fresh exchange to compare the two shares, two confirmation MACs and derived key for each protocol.',
 )
 goodday.body.append(buildGoodDayPanel())
 
