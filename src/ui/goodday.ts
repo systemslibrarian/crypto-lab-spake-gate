@@ -73,11 +73,13 @@ export function buildGoodDayPanel(): HTMLElement {
     text: '▶ Compute a fresh exchange (both profiles)',
   })
   const columns = el('div', { class: 'goodday-grid' })
-  const takeaway = el('div', {
-    class: 'goodday-takeaway',
+  const status = el('p', {
+    class: 'scope-note',
     role: 'status',
-    'aria-live': 'polite',
+    'aria-label': 'Exchange sample',
+    'aria-atomic': 'true',
   })
+  const takeaway = el('div', { class: 'goodday-takeaway' })
 
   function renderExchanges(): void {
     // Same password, both protocols.
@@ -157,8 +159,10 @@ export function buildGoodDayPanel(): HTMLElement {
   }
 
   let openTranscripts: boolean[] = []
+  let sampleNumber = 0
 
   function render(): void {
+    sampleNumber++
     const transcripts = columns.querySelectorAll('details')
     if (transcripts.length > 0) {
       openTranscripts = Array.from(transcripts, details => details.open)
@@ -170,9 +174,12 @@ export function buildGoodDayPanel(): HTMLElement {
       columns.querySelectorAll('details').forEach((details, index) => {
         details.open = openTranscripts[index] ?? false
       })
+      takeaway.hidden = false
+      status.textContent = `Sample ${sampleNumber}: both classroom exchanges computed.`
     } catch {
       columns.replaceChildren()
-      takeaway.textContent = 'The fresh exchange could not be computed. Try “Compute a fresh exchange” again.'
+      takeaway.hidden = true
+      status.textContent = `The fresh exchange could not be computed. Sample ${sampleNumber} has no results. Try “Compute a fresh exchange” again.`
     }
   }
 
@@ -187,6 +194,6 @@ export function buildGoodDayPanel(): HTMLElement {
     class: 'goodday-sub',
     text: `Both examples use one fixed password, a fixed teaching salt and ${DEMO_PBKDF2_ITERS.toLocaleString('en-US')} PBKDF2-HMAC-SHA-256 iterations. This teaching profile feeds PBKDF2 the length-prefixed UTF-8 password, client identity and server identity in that order. It reduces 48 output bytes to w for SPAKE2 and splits 80 output bytes into two 40-byte values before reducing them to w0 and w1 for SPAKE2+. The setup scalars stay fixed while rerunning samples new ephemeral scalars for each handshake.`,
   })
-  root.append(scope, setup, runBtn, columns, takeaway)
+  root.append(scope, setup, runBtn, status, columns, takeaway)
   return root
 }
