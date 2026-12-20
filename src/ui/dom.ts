@@ -34,7 +34,7 @@ export function shortHex(hex: string, head = 10, tail = 8): string {
  * and copies the full value to the clipboard on click or Enter/Space. It is a
  * real <button> so it is keyboard-operable and announced correctly.
  */
-export function hexChip(hex: string, label?: string): HTMLElement {
+export function hexChip(hex: string, label?: string, copyStatus?: HTMLElement): HTMLElement {
   const shown = shortHex(hex)
   const chip = el('button', {
     type: 'button',
@@ -52,6 +52,7 @@ export function hexChip(hex: string, label?: string): HTMLElement {
   let attempt = 0
   chip.addEventListener('click', async () => {
     const current = ++attempt
+    if (copyStatus) copyStatus.textContent = ''
     clearTimeout(resetTimer)
     let copied = false
     try {
@@ -60,8 +61,9 @@ export function hexChip(hex: string, label?: string): HTMLElement {
     } catch {
       // Clipboard access can be absent, blocked by permissions, or rejected.
     }
-    if (current !== attempt) return
+    if (current !== attempt || (copyStatus && !chip.isConnected)) return
     const message = copied ? 'copied' : 'copy unavailable'
+    if (copyStatus) copyStatus.textContent = `${label ?? 'Value'}: ${message}.`
     chip.textContent = message
     chip.setAttribute('aria-label', `${message}: ${label ? label + ', ' : ''}${hex}`)
     chip.classList.toggle('copied', copied)
