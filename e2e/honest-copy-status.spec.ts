@@ -40,3 +40,44 @@ test('an honest exchange announces clipboard outcomes without losing keyboard fo
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
   expect(scan.violations).toEqual([])
 })
+
+test('an honest exchange finishes one clipboard write before accepting another', async ({ page }) => {
+  await page.addInitScript(() => {
+    let writes = 0
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (value: string) => {
+        document.body.dataset.classroomWrites = String(++writes)
+        if (writes === 1) await new Promise<void>(resolve => {
+          Object.defineProperty(window, 'completeFirstCopy', { value: resolve })
+        })
+        sessionStorage.setItem('honest-sample-copy', value)
+      } },
+    })
+  })
+  await page.goto('./#goodday')
+  const panel = page.locator('#goodday')
+  const keys = panel.locator('.sess-key button')
+  const first = keys.first()
+  const second = keys.last()
+  const firstValue = (await first.getAttribute('title'))!.split('\n')[0]
+  const secondValue = (await second.getAttribute('title'))!.split('\n')[0]
+  const status = panel.getByRole('status', { name: 'Value copy' })
+
+  await first.press('Enter')
+  await expect(page.locator('body')).toHaveAttribute('data-classroom-writes', '1')
+  await second.press('Space')
+  await expect(second).toBeFocused()
+  await expect(page.locator('body')).toHaveAttribute('data-classroom-writes', '1', { timeout: 2000 })
+  await expect(status).toHaveText('A copy is in progress. Try again when it finishes.')
+  await page.evaluate(() => Reflect.get(window, 'completeFirstCopy')())
+  await expect(status).toHaveText('SPAKE2 session key: copied.')
+  expect(await page.evaluate(() => sessionStorage.getItem('honest-sample-copy'))).toBe(firstValue)
+
+  await second.press('Space')
+  await expect(status).toHaveText('SPAKE2+ session key: copied.')
+  await expect(second).toBeFocused()
+  expect(await page.evaluate(() => sessionStorage.getItem('honest-sample-copy'))).toBe(secondValue)
+  const scan = await new AxeBuilder({ page }).include('#goodday')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+  expect(scan.violations).toEqual([])
+})

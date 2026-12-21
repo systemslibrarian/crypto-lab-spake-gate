@@ -29,6 +29,9 @@ export function shortHex(hex: string, head = 10, tail = 8): string {
   return `${hex.slice(0, head)}…${hex.slice(-tail)}`
 }
 
+const pendingCopies = new WeakSet<HTMLElement>()
+const copyPendingMessage = 'A copy is in progress. Try again when it finishes.'
+
 /**
  * A monospace hex chip: shows a truncated value, the full value on hover/focus,
  * and copies the full value to the clipboard on click or Enter/Space. It is a
@@ -51,8 +54,16 @@ export function hexChip(hex: string, label?: string, copyStatus?: HTMLElement): 
   let resetTimer: ReturnType<typeof setTimeout> | undefined
   let attempt = 0
   chip.addEventListener('click', async () => {
+    if (copyStatus && pendingCopies.has(copyStatus)) {
+      copyStatus.textContent = copyPendingMessage
+      return
+    }
     const current = ++attempt
-    if (copyStatus) copyStatus.textContent = ''
+    if (copyStatus) {
+      pendingCopies.add(copyStatus)
+      copyStatus.textContent = ''
+      chip.setAttribute('aria-disabled', 'true')
+    }
     clearTimeout(resetTimer)
     let copied = false
     try {
@@ -60,6 +71,14 @@ export function hexChip(hex: string, label?: string, copyStatus?: HTMLElement): 
       copied = true
     } catch {
       // Clipboard access can be absent, blocked by permissions, or rejected.
+    } finally {
+      if (copyStatus) {
+        pendingCopies.delete(copyStatus)
+        chip.removeAttribute('aria-disabled')
+        if (!chip.isConnected && copyStatus.textContent === copyPendingMessage) {
+          copyStatus.textContent = 'Ready to copy a value from the current sample.'
+        }
+      }
     }
     if (current !== attempt || (copyStatus && !chip.isConnected)) return
     const message = copied ? 'copied' : 'copy unavailable'
