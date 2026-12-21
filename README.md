@@ -91,3 +91,14 @@ Requires Node 20.19+; CI uses Node 24. The a11y gate needs a Chromium browser: `
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **SPAKE2 specification.** W. Ladd. SPAKE2, a Password-Authenticated Key Exchange. RFC 9382, 2023. [doi:10.17487/RFC9382](https://doi.org/10.17487/RFC9382). The symmetric password-authenticated key-exchange specification.
+- **SPAKE2+ comparison.** T. Taubert, C. A. Wood. SPAKE2+, an Augmented Password-Authenticated Key Exchange (PAKE) Protocol. RFC 9383, 2023. [doi:10.17487/RFC9383](https://doi.org/10.17487/RFC9383). The separate augmented construction for comparison with SPAKE2.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

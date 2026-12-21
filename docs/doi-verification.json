@@ -1,0 +1,39 @@
+{
+  "checkedUtc": "2026-12-21T12:45:14.891582+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC9382",
+      "crossrefDoi": "10.17487/rfc9382",
+      "title": "SPAKE2, a Password-Authenticated Key Exchange",
+      "authors": [
+        "W. Ladd"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9382",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9382",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9382.txt",
+      "catalogId": null,
+      "catalogStatus": "Unresolved after bounded exact-DOI and official-source searches; no catalog identity assigned.",
+      "citation": "W. Ladd. SPAKE2, a Password-Authenticated Key Exchange. RFC 9382, 2023."
+    },
+    {
+      "doi": "10.17487/RFC9383",
+      "crossrefDoi": "10.17487/rfc9383",
+      "title": "SPAKE2+, an Augmented Password-Authenticated Key Exchange (PAKE) Protocol",
+      "authors": [
+        "T. Taubert",
+        "C. A. Wood"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9383",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9383",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9383.txt",
+      "catalogId": "CL31855",
+      "catalogRowAtCheck": 58376,
+      "citation": "T. Taubert, C. A. Wood. SPAKE2+, an Augmented Password-Authenticated Key Exchange (PAKE) Protocol. RFC 9383, 2023."
+    }
+  ]
+}

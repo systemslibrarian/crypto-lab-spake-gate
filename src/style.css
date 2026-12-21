@@ -255,7 +255,7 @@ body {
 }
 .jargon {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: 0.7rem;
   margin-top: 1rem;
 }
@@ -417,7 +417,7 @@ body {
 }
 @media (max-width: 720px) {
   .mask-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .mask-visual {
@@ -574,7 +574,7 @@ body {
 /* ---- constants --------------------------------------------------------- */
 .const-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: 1rem;
 }
 .const-card {
@@ -667,7 +667,7 @@ body {
 }
 .compromise-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
   gap: 1rem;
 }
 .compromise-col {
@@ -1035,7 +1035,7 @@ td.is-good {
 /* ---- good-day panel ---------------------------------------------------- */
 .goodday-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -1253,3 +1253,20 @@ td.is-good {
 /* The copied tick, drawn here rather than written as DOM text. See the note in
    src/ui/dom.ts: aria-hidden would not satisfy the rule. */
 .hex.copied::after { content: "\00A0\2713"; }
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
