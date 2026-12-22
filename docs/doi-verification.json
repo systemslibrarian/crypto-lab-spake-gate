@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:45:14.891582+00:00",
+  "checkedUtc": "2026-12-22T01:48:05.940272+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -34,6 +34,107 @@
       "catalogId": "CL31855",
       "catalogRowAtCheck": 58376,
       "citation": "T. Taubert, C. A. Wood. SPAKE2+, an Augmented Password-Authenticated Key Exchange (PAKE) Protocol. RFC 9383, 2023."
+    },
+    {
+      "doi": "10.17487/RFC5869",
+      "crossrefDoi": "10.17487/rfc5869",
+      "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+      "authors": [
+        "H. Krawczyk",
+        "P. Eronen"
+      ],
+      "editors": [],
+      "year": 2010,
+      "publisher": "RFC Editor",
+      "citation": "H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc5869",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5869",
+      "catalogId": "CL18604",
+      "checkedUtc": "2026-12-22T01:48:05.940166+00:00",
+      "catalogRowAtCheck": 43637,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.17487/RFC2104",
+      "crossrefDoi": "10.17487/rfc2104",
+      "title": "HMAC: Keyed-Hashing for Message Authentication",
+      "authors": [
+        "H. Krawczyk",
+        "M. Bellare",
+        "R. Canetti"
+      ],
+      "editors": [],
+      "year": 1997,
+      "publisher": "RFC Editor",
+      "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc2104",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC2104",
+      "catalogId": "CL20103",
+      "checkedUtc": "2026-12-22T01:48:05.940216+00:00",
+      "catalogRowAtCheck": 44903,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-186",
+      "crossrefDoi": "10.6028/nist.sp.800-186",
+      "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
+      "authors": [
+        "Lily Chen",
+        "Dustin Moody",
+        "Andrew Regenscheid",
+        "Angela Robinson",
+        "Karen Randall"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology",
+      "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/186/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-186",
+      "catalogId": "CL18993",
+      "checkedUtc": "2026-12-22T01:48:05.940264+00:00",
+      "errataSource": "https://csrc.nist.gov/pubs/sp/800/186/final",
+      "catalogRowAtCheck": 44026,
+      "catalogIdentityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:48:05.940271+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.17487/RFC9383",
+        "catalogId": "CL31855",
+        "catalogRowAtCheck": 58376,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Current catalog title and author identity matched to the separately verified RFC publication and DOI; the catalog DOI field is empty.",
+        "selectionReason": "The separate augmented construction for comparison with SPAKE2."
+      },
+      {
+        "doi": "10.17487/RFC5869",
+        "catalogId": "CL18604",
+        "catalogRowAtCheck": 43637,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The HKDF construction used by the lab’s key-derivation and confirmation machinery. The SPAKE2 and SPAKE2+ RFCs separately define their different transcript fields and derived-key layouts."
+      },
+      {
+        "doi": "10.17487/RFC2104",
+        "catalogId": "CL20103",
+        "catalogRowAtCheck": 44903,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The HMAC construction used with SHA-256 for the key-confirmation and password-derivation components. The selected PAKE profile, not the historical hash examples in this RFC, determines the actual hash choice."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-186",
+        "catalogId": "CL18993",
+        "catalogRowAtCheck": 44026,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
+        "selectionReason": "The authoritative P-256 parameter reference for the group shared by both PAKE examples. RFC 9382 and RFC 9383 separately specify the protocol roles and the M/N masking points."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current catalog work selection for secure protocol components and original cipher/signature constructions. Normative component scopes and distinct editions explicit; no attack development, hardness assessment or scientific acceptance changes."
 }

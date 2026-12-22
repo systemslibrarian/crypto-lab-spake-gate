@@ -98,6 +98,9 @@ Requires Node 20.19+; CI uses Node 24. The a11y gate needs a Chromium browser: `
 
 - **SPAKE2 specification.** W. Ladd. SPAKE2, a Password-Authenticated Key Exchange. RFC 9382, 2023. [doi:10.17487/RFC9382](https://doi.org/10.17487/RFC9382). The symmetric password-authenticated key-exchange specification.
 - **SPAKE2+ comparison.** T. Taubert, C. A. Wood. SPAKE2+, an Augmented Password-Authenticated Key Exchange (PAKE) Protocol. RFC 9383, 2023. [doi:10.17487/RFC9383](https://doi.org/10.17487/RFC9383). The separate augmented construction for comparison with SPAKE2.
+- **HKDF for the teaching KEM–DEM wrapper.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The HKDF construction used by the lab’s key-derivation and confirmation machinery. The SPAKE2 and SPAKE2+ RFCs separately define their different transcript fields and derived-key layouts.
+- **HMAC authentication construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The HMAC construction used with SHA-256 for the key-confirmation and password-derivation components. The selected PAKE profile, not the historical hash examples in this RFC, determines the actual hash choice.
+- **P-256 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). The authoritative P-256 parameter reference for the group shared by both PAKE examples. RFC 9382 and RFC 9383 separately specify the protocol roles and the M/N masking points.
 
 <!-- END GENERATED FURTHER READING -->
 
