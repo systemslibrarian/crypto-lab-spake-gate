@@ -30,6 +30,7 @@ it('the page note and the README agree, and each total is the sum of its parts',
     controls: /(\d+) primitive-compatibility controls/.exec(note!)?.[1],
     audits: /(\d+) library-audit checks/.exec(note!)?.[1],
     meta: /(\d+) check that these counts are the real ones/.exec(note!)?.[1],
+    challenge: /(\d+) Challenge tests/.exec(note!)?.[1],
   };
   for (const [name, value] of Object.entries(parts)) {
     expect(value, `the note names a count for ${name}`).toBeDefined();
@@ -40,20 +41,30 @@ it('the page note and the README agree, and each total is the sum of its parts',
   expect(noteTotal, 'the note states a total').toBeGreaterThan(0);
   expect(noteTotal, 'the note total is the sum of the parts it lists').toBe(sum);
 
+  // The Challenge count is the number of tests in its file, and the kit count the number in its file.
+  const count = (path: string, start: RegExp): number =>
+    [...readFileSync(new URL(path, import.meta.url), 'utf8').matchAll(start)].length;
+  expect(Number(parts.challenge)).toBe(count('../challenge/stolen-records.test.ts', /^  it\(/gm));
+  const kit = /(\d+) tests for the Python kit/.exec(note!)?.[1];
+  expect(Number(kit)).toBe(count('../../python/tests/test_kit.py', /^    def test_/gm));
+  expect(readme).toContain(`**${parts.challenge} Challenge tests**`);
+  expect(readme).toContain(`**${kit} tests for the Python kit**`);
+
   // The README states the same total and the same breakdown.
   const readmeTotal = Number(/\*\*(\d+) tests\*\* \(Vitest\)/.exec(readme)?.[1]);
   expect(readmeTotal, 'the README total matches the page').toBe(noteTotal);
   const readmeParts =
-    /— (\d+) known-answer \+ (\d+) attack \+ (\d+) primitive controls \+ (\d+) audit checks \+ (\d+) count check/.exec(
+    /— (\d+) known-answer \+ (\d+) attack \+ (\d+) primitive controls \+ (\d+) audit checks \+ (\d+) count check \+ (\d+) Challenge tests/.exec(
       readme,
     );
   expect(readmeParts, 'the README prints its breakdown').not.toBeNull();
-  expect(readmeParts!.slice(1, 6)).toEqual([
+  expect(readmeParts!.slice(1, 7)).toEqual([
     parts.knownAnswer,
     parts.attack,
     parts.controls,
     parts.audits,
     parts.meta,
+    parts.challenge,
   ]);
 
   // And the README's own prose bullets still carry the same three numbers, so a

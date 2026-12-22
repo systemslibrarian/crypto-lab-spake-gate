@@ -7,6 +7,7 @@ import { buildConstantsPanel } from './ui/constants.ts'
 import { buildCompromisePanel } from './ui/compromise.ts'
 import { buildComparison } from './ui/comparison.ts'
 import { buildMatterPanel } from './ui/matter.ts'
+import { mountSpakeChallenge } from './student-challenge.ts'
 
 const app = document.getElementById('app')!
 
@@ -30,6 +31,10 @@ const hero = el('header', { class: 'cl-hero' }, [
       text: 'The two server records expose different roles. A stolen SPAKE2 record can authenticate as either party. A stolen SPAKE2+ record exposes the server role and allows offline password guesses aimed at the client role.',
     }),
   ]),
+])
+
+const callout = el('aside', { class: 'challenge-callout', 'aria-label': 'Student challenge' }, [
+  el('a', { href: '#challenge', text: '🎯 Challenge — write your own attack in Python and measure it →' }),
 ])
 
 // ---------------------------------------------------------------------------
@@ -130,4 +135,19 @@ const main = el('main', { class: 'content' }, [
   matter.root,
 ])
 
-app.append(hero, main)
+app.append(hero, callout, main)
+
+// The Challenge stands after <main>, in index.html. It is mounted last, when the page has its final height.
+const challenge = document.getElementById('challenge')
+if (challenge) {
+  mountSpakeChallenge(challenge)
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`)
+    challenge.scrollIntoView({ block: 'start' })
+  }
+  openOldLinks()
+  window.addEventListener('hashchange', openOldLinks)
+}

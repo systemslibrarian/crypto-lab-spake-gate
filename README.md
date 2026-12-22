@@ -16,6 +16,8 @@ With the same password, the two participants in each exchange agree on their own
 - Steal a **SPAKE2** database → you have `w`, and `w` is everything the client uses on this service. The scalar allows impersonation as either party while the same credential remains valid. (The plaintext password isn't directly exposed — `w` is a PBKDF2 image — so reuse on *other* sites still needs an offline crack; but impersonation *here* needs none.)
 - Steal a **SPAKE2+** database → you have `(w0, L)`. The record exposes the verifier role and enables offline password guessing aimed at recovering the client credential. A finite dictionary can miss the password.
 
+In the **Challenge**, students write this attack themselves in Python. Their program receives one stolen record of each kind and must log in as both users: with the stolen `w` at the SPAKE2 server, and with a password found by an offline search at the SPAKE2+ server.
+
 [RFC 9383 §§3.2–3.4](https://www.rfc-editor.org/rfc/rfc9383.html#section-3.2) specifies the registration record and the inputs for each role. This lesson’s dictionary result concerns the client role.
 
 The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256. The elliptic-curve group and hash primitives come from [`@noble/curves`](https://github.com/paulmillr/noble-curves) and `@noble/hashes`. The manifest declares the `^2.4.0` range for both packages. The [lockfile](package-lock.json) selects their exact versions for `npm ci`. Both packages cite audits of earlier versions. Curves records an audit "at version 2.3.0, in Aug 2026, by [Trail of Bits]" and hashes records one "at version 1.0.0, in Jan 2022, independently, by [Cure53]". The RFC 9382 and RFC 9383 vectors below check specific computations in this build. The M/N masking is written out in full so you can read it. **This is a teaching demo, not production crypto.**
@@ -27,6 +29,7 @@ The SPAKE2 and SPAKE2+ logic is **hand-rolled** over real P-256. The elliptic-cu
 3. **Steal the database** — register one password on a balanced server and an augmented one, steal both, and see what the thief can do. The **cryptographic result** and the **security verdict** are shown as two independent indicators: a forged-but-accepted login reads as **ALARM**, not green. Includes a **real offline dictionary attack** you run against the stolen SPAKE2+ record — it reports whether the password appears in the configured candidate list. A miss establishes only that no candidate in that list matched.
 4. **SPAKE2 vs SPAKE2+ vs OPAQUE** — a three-way table of what each server stores, what breaks on compromise, and how registration differs.
 5. **Where SPAKE2+ appears in Matter commissioning** — PASE uses a setup passcode extracted from the QR payload or manual pairing code. Those formats carry additional commissioning fields.
+6. **Challenge** — write a Python program that logs in with both stolen records, and measure how often it works. The [Challenge section](#challenge-log-in-with-two-stolen-records) below has the rules.
 
 The honest-login panel compares the peers’ group elements and lists the computed
 wire shares and confirmation MACs. [RFC 9382 §3.1](https://www.rfc-editor.org/rfc/rfc9382.html#section-3.1) shows A sending cA and B replying with cB. [RFC 9383 §3.3](https://www.rfc-editor.org/rfc/rfc9383.html#section-3.3) has the verifier send confirmV before the prover sends confirmP. A protocol peer must verify the received MAC
@@ -44,6 +47,46 @@ before treating the exchange as complete. The panel computes group elements for 
 **https://systemslibrarian.github.io/crypto-lab-spake-gate/**
 
 Type a password, steal both databases, and run the offline attack. Everything runs client-side; nothing is stored or transmitted.
+
+## Challenge: Log In With Two Stolen Records
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-spake-gate/#challenge) lets
+students write and run Python in the page. The level is advanced.
+
+The program receives:
+
+- the record of a SPAKE2 user: the client name, the server name and `w`;
+- the record of a different SPAKE2+ user: the client name, the server name, the salt, the iteration
+  count, `w0` and `L`;
+- a list of 64 common passwords;
+- `oracle.pbkdf2(inputs)`, which stretches a list of guesses with the salt and the 2,000 iterations
+  of the SPAKE2+ record. Every input counts as one guess, and one game allows 128 guesses.
+
+It returns two values: the 32-byte secret value of the SPAKE2 client, and the password of the SPAKE2+
+user. A game is won only when both are true:
+
+1. The SPAKE2 server accepts a login with the returned 32 bytes.
+2. The SPAKE2+ server accepts a login with the returned password.
+
+| Exercise | Password of the SPAKE2+ user | Worked program | What the student measures |
+| --- | --- | --- | --- |
+| Log in with both stolen records | one of the 64 listed passwords | wins every game | SPAKE2 needs no guess. SPAKE2+ needs a search: 64 guesses in one call, or 32.5 on average for a program that stops at the right word |
+| Try it when no password is on the list | 20 random characters | wins no game | the stolen `w` still logs in, and the SPAKE2+ login fails |
+
+The password of the SPAKE2 user is always 20 random characters, so it cannot be found with the list.
+Every game registers two new users with new names, salts and passwords. The starters win no game. A
+program that returns the stolen `w` and always the same listed password wins 1 game out of 64 on
+average. An exception, a wrong return type or a timeout stops the run as an error and is never
+counted as a win. The result is about this lab's two servers and its short list. It does not say how
+safe a real password is.
+
+Registration and both logins use the lab's own code in `src/spake/` and `src/attack/offline.ts`. The
+rules of the game are in `src/challenge/stolen-records.ts`. Python runs in the browser with Pyodide,
+which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `spake-gate-python-kit.zip`, which plays the same games on your own
+computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with
+its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -63,12 +106,13 @@ Type a password, steal both databases, and run the offline attack. Everything ru
 ```bash
 npm install
 npm run dev        # start the Vite dev server
-npm test           # run the Vitest known-answer + attack tests
+npm test           # run the Python kit tests, then the Vitest known-answer + attack tests
 npm run build      # production build to dist/
-npm run test:a11y  # WCAG 2.1 AA gate (axe-core via Playwright), both themes
+npm run test:a11y  # all browser tests, with the WCAG 2.1 AA gate (axe-core via Playwright)
+npm run test:challenge-mutations  # prove that the Challenge tests notice a broken rule
 ```
 
-Requires Node 20.19+; CI uses Node 24. The a11y gate needs a Chromium browser: `npx playwright install chromium`.
+Requires Node 20.19+; CI uses Node 24. The kit tests need Python 3.10+. The a11y gate needs a Chromium browser: `npx playwright install chromium`.
 
 ## Related Demos
 
@@ -78,12 +122,16 @@ Requires Node 20.19+; CI uses Node 24. The a11y gate needs a Chromium browser: `
 
 ## Build & Verify
 
-- **31 tests** (Vitest) — 10 known-answer + 8 attack + 9 primitive controls + 3 audit checks + 1 count check:
+- **46 tests** (Vitest) — 10 known-answer + 8 attack + 9 primitive controls + 3 audit checks + 1 count check + 15 Challenge tests:
   - **10 known-answer tests** reproducing the RFC vectors bit-for-bit. The examples supply the password-derived scalars as inputs. They exercise the recorded protocol values after password setup:
     - `src/spake/spake2.test.ts` — all **4** RFC 9382 Appendix B SPAKE2 vectors (shares, `K`, transcript, `Ke/Ka`, `KcA/KcB`, both confirmation MACs), plus the M/N constant check.
     - `src/spake/spake2plus.test.ts` — the RFC 9383 Appendix C SPAKE2+ vector (record `L`, shares, `Z`, `V`, transcript, `K_main`, confirmation keys, `K_shared`, both MACs).
   - **8 attack tests** (`src/attack/offline.test.ts`): the offline dictionary attack cracks a weak password and fails on a strong one; the recovered `w1` genuinely reconstructs `L`; a forged SPAKE2+ login built from the cracked halves is accepted by an honest verifier holding only `(w0, L)` — and is **rejected** when `w1` is wrong even though `w0` is right; and a stolen SPAKE2 `w` is accepted by the real verifier while a wrong `w` is rejected.
   - **9 primitive compatibility controls** (`src/spake/primitive-compatibility.test.ts`): P-256 encoding against native ECDH, malformed/off-curve/infinity rejection, scalar boundaries, and SHA-256/HMAC/HKDF/PBKDF2 against Node's independent crypto provider. These controls supplement the published protocol vectors; they do not establish constant-time execution or production suitability.
+  - **15 Challenge tests** (`src/challenge/stolen-records.test.ts`): the values in `python/fixtures/stolen-records.json`, each win condition on its own, new users in every game, the limits, and every text that a student can read after a game.
+- **14 tests for the Python kit** (`python/tests/test_kit.py`), which has its own separate Python version of both protocols. It reproduces RFC 9382 Appendix B (first example), RFC 9383 Appendix C and the same fixture. The registration values in the fixture were computed with OpenSSL.
+- **50 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes the production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
+- **34 browser tests**, 14 of them for the Challenge. They run real Python in the page.
 - **Accessibility gate:** `@axe-core/playwright` scans the production build for zero WCAG 2.1 A/AA violations in **both** themes; the GitHub Pages deploy is blocked if it fails.
 
 ---

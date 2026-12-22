@@ -1,13 +1,16 @@
 {
   "name": "crypto-lab-spake-gate",
   "version": "1.0.0",
-  "description": "SPAKE Gate \u2014 balanced (SPAKE2, RFC 9382) vs augmented (SPAKE2+, RFC 9383) PAKE, showing what the server keeps and what an attacker gets when the database leaks.",
+  "description": "SPAKE Gate — balanced (SPAKE2, RFC 9382) vs augmented (SPAKE2+, RFC 9383) PAKE, showing what the server keeps and what an attacker gets when the database leaks.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "npm run reading:check && tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "npm run test:python && npm run test:unit --",
+    "test:unit": "vitest run",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
     "test:watch": "vitest",
     "test:a11y": "playwright test",
     "reading:write": "node scripts/reading-sync.mjs write",
@@ -22,6 +25,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "typescript": "^5.6.3",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

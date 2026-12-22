@@ -1,0 +1,310 @@
+{
+  "recordedAt": "2026-12-22T08:39:13.461Z",
+  "testFile": "src/challenge/stolen-records.test.ts",
+  "sourceSha256": "524a0e9993dc5b30731c6f287b7d8fcedcab645541d43e238a1a7955c22395c6",
+  "baselineArtifactSha256": "12d656a9982c5b2232777bd12f209e45c64fd25ec3aea93099bb1c8e104e83cc",
+  "restoredArtifactSha256": "12d656a9982c5b2232777bd12f209e45c64fd25ec3aea93099bb1c8e104e83cc",
+  "mutations": [
+    {
+      "name": "the SPAKE2 login is dropped from the win",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "71aaeb99ea5f58b562ca9275d4a5179cfdd067f69bfd5938205303e318bb3595",
+      "failedTest": "needs the SPAKE2 login and the SPAKE2+ login, each on its own"
+    },
+    {
+      "name": "the SPAKE2+ login is dropped from the win",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "faa213acec780d69c532fc6d5ac4ae2fa6ba2556b05a4a52cb04c142e205bb2d",
+      "failedTest": "needs the SPAKE2 login and the SPAKE2+ login, each on its own"
+    },
+    {
+      "name": "one of the two logins is enough",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "80a79ee71645eeabb79b6d56524c982048ff978b09e8fd317f2edddb311cd8fe",
+      "failedTest": "needs the SPAKE2 login and the SPAKE2+ login, each on its own"
+    },
+    {
+      "name": "every finished game is a win",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "0146fb630754b8bf796a05c7925cdf8d98e5145a11af5b33c138874877330a51",
+      "failedTest": "is won by the attack in fresh games, and never without the search"
+    },
+    {
+      "name": "the SPAKE2+ server takes w0 and L from the answer",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "c49abbdb0a3834276f6e10a6e48d28820400c4dc9a6a069c29f32d15177940cc",
+      "failedTest": "needs the SPAKE2 login and the SPAKE2+ login, each on its own"
+    },
+    {
+      "name": "the SPAKE2 server compares the answer with itself",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "f379157998cf55d1425347a64778dac3514863b6efbc3793b74d156eb4420ec1",
+      "failedTest": "needs the SPAKE2 login and the SPAKE2+ login, each on its own"
+    },
+    {
+      "name": "the returned password is ignored",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "7f74a2c8773d37f2bba3a788fb8bb05d682995182293bc6e506a5d53f1f350a3",
+      "failedTest": "needs the SPAKE2 login and the SPAKE2+ login, each on its own"
+    },
+    {
+      "name": "the number 0 stops the game as an error",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "9feddcb52f7dafdcf957d348c00dc08e8fa72dc1525dfab377caad83e37e843b",
+      "failedTest": "refuses the numbers 0 and w + 1 as a normal loss"
+    },
+    {
+      "name": "every game uses the two records of the first game",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "3b3191b03b983072c237a1aa049fb1928f4e337dd03955157f01a71f07b514c4",
+      "failedTest": "registers two new users with new names, salts, passwords and records in every game"
+    },
+    {
+      "name": "every SPAKE2 user has the same password and salt",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "123078fe3e268c162e4fc957024e6dd8fba9e1bf18c052a8590a8ecb9f872b62",
+      "failedTest": "registers two new users with new names, salts, passwords and records in every game"
+    },
+    {
+      "name": "every user has the same name",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "9e3f1cedc8574b25015b3b38e96faa8c92aebe52e6395a834e6733a603360cab",
+      "failedTest": "registers two new users with new names, salts, passwords and records in every game"
+    },
+    {
+      "name": "every SPAKE2+ record has the same salt",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "006beedb3d5dc59f642d7e2190dccc8b41a3388bde1ddddf6d1ab461ffde4559",
+      "failedTest": "registers two new users with new names, salts, passwords and records in every game"
+    },
+    {
+      "name": "the last word of the list is never chosen",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "f9324da94ef741d3b78d679fa00f51c91845a2ad3774df427d5686b5da519804",
+      "failedTest": "chooses the SPAKE2+ password from the list, or 20 random characters"
+    },
+    {
+      "name": "a random password has only 4 characters",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "0446226546f7254dc2789d58650668b0012af4482383e866a14ceb0a6a0a8f2f",
+      "failedTest": "chooses the SPAKE2+ password from the list, or 20 random characters"
+    },
+    {
+      "name": "the two exercises change places",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "017635c08eed1373e4880e288912cbfa777f4848c7387a71893a349016181412",
+      "failedTest": "registers a listed password in the first exercise only"
+    },
+    {
+      "name": "info() withholds w",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "a71521030d1b02ee212a915aaa900a5ba9d2cabd501a103f97d38eb6338edc16",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() withholds w0",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "70d6614146dcb050e8af8617509aa09f0aff8ee8385d22ef86ca2d63ee3c1526",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() withholds L",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "ea140707ce68ba7eac414badbacc5096d1b862b07e69ddaf6f431af0cb0706d6",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() names the wrong SPAKE2 user",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "048d4f491a281c7091b42c0a6a34c7c4f78fe5c9ba3f10e5adc68abbeaa9e1a7",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() names the wrong SPAKE2 server",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "a83807d9ef1880277f6ee39c485c3bc3f9dfe01ac9a0dbf20b62a9c8bfec9049",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() names the wrong SPAKE2+ user",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "ea6620a87625441cc9e83a3a2d164df50795391f3a46145d08b69b94551acb75",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() names the wrong SPAKE2+ server",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "12f753812e7f0e1d0febd62a30fd372662f309b0533fc75f2a5dc62282ec6913",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() withholds the salt",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "b10198ed24712d602ed9d28a60c872284d42a183fa6fe93cee279ac721226797",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() gives a wrong iteration count",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "08cbec047972409dd279ec893247f0e05ccda2c59ed5da494517ec1e638a9752",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "info() gives only half of the list",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "5a1f7be4cb49ced70e7aeffb2424d916f9c003c28c917e0bf884ecb730d648c0",
+      "failedTest": "pins the limits, the word list and the values that info() discloses"
+    },
+    {
+      "name": "guesses are stretched with another salt",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "260e99e608dee241fc5f6a23cdf977abad75a31e032df1ec4c006e99fd504fac",
+      "failedTest": "stretches every guess with the stolen salt and the iteration count of the lab"
+    },
+    {
+      "name": "guesses are stretched with one round too many",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "e1de0c3d5a5b38ce3b643b4434f57c08d30b7c76f9dac679f259b83d5f61c92b",
+      "failedTest": "stretches every guess with the stolen salt and the iteration count of the lab"
+    },
+    {
+      "name": "a guess gives only the first half",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "cfdc7e9cb495ea659781b3fcf9490c1a04bb0cea5f6d226a1eb56e75ae9471b2",
+      "failedTest": "stretches every guess with the stolen salt and the iteration count of the lab"
+    },
+    {
+      "name": "a batch counts as one guess",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "7b0bc2b605f36b516ec58378e7326a6ffc997745677f5c591644cec1c9b2624a",
+      "failedTest": "counts every input as one guess and stops above 128 guesses"
+    },
+    {
+      "name": "the guess limit is not enforced",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "fefc908ce030320f2c77250e4b8c3555d49ca88ed1b57d944c7663a33f717664",
+      "failedTest": "counts every input as one guess and stops above 128 guesses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "0744d0b8897d9fea28d151b243f1ef8b93da7d0abbd22224d9661dd788d5ac80",
+      "failedTest": "stops the game on wrong calls to info() and pbkdf2()"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "6e6800f97c87b762a8ca2390390e6ff9ecf0ce7650447531b542f56053c6542d",
+      "failedTest": "stops the game on wrong calls to info() and pbkdf2()"
+    },
+    {
+      "name": "one byte string is accepted in place of a list",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "02bff757f64e4003da1e308dff6ccf371724e8e4ebee700f61b316a962c73293",
+      "failedTest": "stops the game on wrong calls to info() and pbkdf2()"
+    },
+    {
+      "name": "text is accepted as a guess",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "3808b4d3a0dac86f76b0c6658ff2e12ac672a54373f20bb21e4839b03dc2663f",
+      "failedTest": "stops the game on wrong calls to info() and pbkdf2()"
+    },
+    {
+      "name": "an empty list of guesses is accepted",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "b26dbd2e566256748797f30cc06e78fad0b658cec8d745e771cfd4f735da882d",
+      "failedTest": "stops the game on wrong calls to info() and pbkdf2()"
+    },
+    {
+      "name": "an empty guess is accepted",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "06764bb25af1ab827253de22777ef25611ef28cc9aceb79c84ea40d38bcd97db",
+      "failedTest": "stops the game on wrong calls to info() and pbkdf2()"
+    },
+    {
+      "name": "a guess may be one byte too long",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "4f4ed999e994a9a133339759a3b37869398e7c6c3607392484e88816b9818e5a",
+      "failedTest": "stops the game on wrong calls to info() and pbkdf2()"
+    },
+    {
+      "name": "a third value in the answer is ignored",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "f0bed1c26e86e86fdec1aa773f57d7cacb7c924c038c594f0d7aee37631c865f",
+      "failedTest": "accepts only 32 bytes and a password of 1 to 64 printable characters"
+    },
+    {
+      "name": "the secret may be something other than bytes",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "6fd4762aa8fe32bfc8289440d42823e5f8e5942e542c04c21797abed2caefbc6",
+      "failedTest": "accepts only 32 bytes and a password of 1 to 64 printable characters"
+    },
+    {
+      "name": "the password may be something other than text",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "482bf0b60a91ad2b6ec15830ed32f0333c28df8343b1ded7b788234a6d2c1f1b",
+      "failedTest": "accepts only 32 bytes and a password of 1 to 64 printable characters"
+    },
+    {
+      "name": "a secret that is too short is accepted",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "3e85a7c2d49caf8e1b88e96b1aedf246a99d711fb42b4a573c10d0f12afeadad",
+      "failedTest": "accepts only 32 bytes and a password of 1 to 64 printable characters"
+    },
+    {
+      "name": "a secret that is too long is accepted",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "113e9d99ee80f28ff4fe13e56d834654ea8603f5677943e26cbdf85d0140cc59",
+      "failedTest": "accepts only 32 bytes and a password of 1 to 64 printable characters"
+    },
+    {
+      "name": "an empty password is accepted",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "976c22ec96eb979dc5cdf4c7c7dc6823b01e7fcdcc11bee8474e9dd7d6a21b5b",
+      "failedTest": "accepts only 32 bytes and a password of 1 to 64 printable characters"
+    },
+    {
+      "name": "a password may be one character too long",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "7d4ca23abc69158e2057ce8af15e3f7ec57634a6af50669c201aae220588ec8f",
+      "failedTest": "accepts only 32 bytes and a password of 1 to 64 printable characters"
+    },
+    {
+      "name": "every character is allowed in a password",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "60e58060919ca06dbca0a88b86cbdb9590d51d343c2f436721baa53f61dd0b55",
+      "failedTest": "accepts only 32 bytes and a password of 1 to 64 printable characters"
+    },
+    {
+      "name": "a wrong password looks like a word that is not on the list",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "c710d5d46976b49f5f562c70c56d25a18a19140ec86229a069d24cfbcaed3e09",
+      "failedTest": "says in plain words what each server decided and how many guesses were tested"
+    },
+    {
+      "name": "the second exercise does not say why the search failed",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "9b7df619ba505929194d9063c67900b6e1ffe511b719bc6dbf016cd4136f1dd5",
+      "failedTest": "says in plain words what each server decided and how many guesses were tested"
+    },
+    {
+      "name": "the two single logins change places in the title",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "53353a793d2af33fb11dde5399034e0ec4054e5bf569020a0fbb433b863d77df",
+      "failedTest": "says in plain words what each server decided and how many guesses were tested"
+    },
+    {
+      "name": "the record gives the wrong decision of the SPAKE2 server",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "e0a0f18a6aba9fdd7c2ff146242de3971cfe36d2f93c1964cf01c1b7561243b5",
+      "failedTest": "records both decisions and the number of guesses after the game"
+    },
+    {
+      "name": "calls are counted in place of guesses",
+      "file": "src/challenge/stolen-records.ts",
+      "artifactSha256": "dbe466d96cb23be667e400cc713382edf96e95fc74e6ba1c7171a5c6e869e079",
+      "failedTest": "records both decisions and the number of guesses after the game"
+    }
+  ],
+  "allKilled": true
+}

@@ -1254,6 +1254,58 @@ td.is-good {
    src/ui/dom.ts: aria-hidden would not satisfy the rule. */
 .hex.copied::after { content: "\00A0\2713"; }
 
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+#app > .challenge-callout {
+  margin: 0 0 1.4rem;
+  border: 1px solid var(--accent-text);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--accent) 14%, var(--surface));
+}
+#app > .challenge-callout a {
+  font-weight: 700;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent-text);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--bg);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--surface-3);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-control);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok-text);
+  --student-ok-bg: var(--ok-fill);
+  --student-ok-ink: var(--ok-ink);
+  --student-warning: var(--warn-text);
+  --student-warning-bg: var(--warn-fill);
+  --student-alarm: var(--alarm-text);
+  --student-alarm-bg: var(--alarm-fill);
+  --student-alarm-ink: var(--alarm-ink);
+  --student-display: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* As wide as the cards above: the content box of #app. */
+  --page-side: clamp(1rem, 4vw, 2rem);
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--page-side));
+  max-width: calc(62rem - 2 * var(--page-side));
+  margin: 0 auto 1.5rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 5rem;
+}
+/* Some code fonts draw ->, <= and == as one sign. A student must see every sign to type it. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);
