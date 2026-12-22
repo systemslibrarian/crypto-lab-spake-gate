@@ -16,12 +16,12 @@
     "note": "The separate augmented construction for comparison with SPAKE2."
   },
   {
-    "label": "HKDF for the teaching KEM–DEM wrapper",
+    "label": "HKDF for PAKE key derivation",
     "citation": "H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010.",
     "doi": "10.17487/RFC5869",
     "catalogId": "CL18604",
     "checkedUtc": "2026-12-22",
-    "note": "The HKDF construction used by the lab’s key-derivation and confirmation machinery. The SPAKE2 and SPAKE2+ RFCs separately define their different transcript fields and derived-key layouts."
+    "note": "RFC 5869 defines HKDF. SPAKE2 uses it to derive confirmation keys. SPAKE2+ uses it to derive separate confirmation and shared keys. RFC 9382 §4 and RFC 9383 §3.4 define the respective key schedules."
   },
   {
     "label": "HMAC authentication construction",
