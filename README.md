@@ -85,8 +85,10 @@ rules of the game are in `src/challenge/stolen-records.ts`. Python runs in the b
 which is served from this site and is loaded only after the first run.
 
 **Python kit.** The panel links to `spake-gate-python-kit.zip`, which plays the same games on your own
-computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with
-its own [README](python/README.md).
+computer. It needs Python 3.10 or newer and nothing else. Run only your own or trusted Python files.
+The native kit runs them with your local account’s permissions, including access to files and the
+network available to that account. Its source is in [`python/`](python/), with its own
+[README](python/README.md).
 
 ## What Can Go Wrong
 
