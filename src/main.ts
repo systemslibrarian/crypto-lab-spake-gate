@@ -135,7 +135,33 @@ const main = el('main', { class: 'content' }, [
   matter.root,
 ])
 
-app.append(hero, callout, main)
+// ---------------------------------------------------------------------------
+// Exhibit strip (the shared page layout): a jump menu to the five exhibits, in
+// the README's numbering and under their own headings, then the Challenge. The
+// intro, the honest scope and the honest exchange above them are not numbered.
+// ---------------------------------------------------------------------------
+const stripTargets: Array<[string, string]> = [
+  ...[mask, constants, compromise, comparison, matter].map(
+    (s): [string, string] => [s.root.id, s.root.querySelector('h2')!.textContent ?? ''],
+  ),
+  ['challenge', 'Challenge'],
+]
+const strip = el('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits' }, [
+  el(
+    'ol',
+    { role: 'list' },
+    stripTargets.map(([id, title], i) =>
+      el('li', {}, [
+        el('a', { class: 'exhibit-strip-item', href: `#${id}` }, [
+          el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
+          ` ${title}`,
+        ]),
+      ]),
+    ),
+  ),
+])
+
+app.append(hero, callout, strip, main)
 
 // The Challenge stands after <main>, in index.html. It is mounted last, when the page has its final height.
 const challenge = document.getElementById('challenge')
@@ -151,3 +177,25 @@ if (challenge) {
   openOldLinks()
   window.addEventListener('hashchange', openOldLinks)
 }
+
+// The exhibits did not exist yet when the browser read a link such as #compromise, so go to the exhibit now.
+const linked = stripTargets.find(([id]) => id !== 'challenge' && `#${id}` === location.hash)
+if (linked) document.getElementById(linked[0])?.scrollIntoView({ block: 'start' })
+
+// Mark the strip link of the part being read: a part is current once its top reaches the line just under the sticky
+// top bar. Above the first exhibit, the mark stays on the part that was read last.
+const stripLinks = Array.from(strip.querySelectorAll<HTMLAnchorElement>('a.exhibit-strip-item'))
+const markCurrent = (): void => {
+  let current = -1
+  stripTargets.forEach(([id], i) => {
+    const target = document.getElementById(id)
+    if (target && target.getBoundingClientRect().top <= 100) current = i
+  })
+  if (current < 0) return
+  stripLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true')
+    else link.removeAttribute('aria-current')
+  })
+}
+markCurrent()
+window.addEventListener('scroll', markCurrent, { passive: true })
