@@ -114,12 +114,6 @@ npm run test:challenge-mutations  # prove that the Challenge tests notice a brok
 
 Requires Node 20.19+; CI uses Node 24. The kit tests need Python 3.10+. The a11y gate needs a Chromium browser: `npx playwright install chromium`.
 
-## Related Demos
-
-- **[OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/)** — the OPRF-based augmented aPAKE (RFC 9807).
-- **[PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/)** — the wider PAKE survey (SRP-6a, J-PAKE, CPace, Dragonfly, and the Dragonblood side-channel).
-- **EC Point Arithmetic / Curve Lens** — the elliptic-curve point operations underpinning the mask.
-
 ## Build & Verify
 
 - **46 tests** (Vitest) — 10 known-answer + 8 attack + 9 primitive controls + 3 audit checks + 1 count check + 15 Challenge tests:
@@ -144,12 +138,28 @@ Requires Node 20.19+; CI uses Node 24. The kit tests need Python 3.10+. The a11y
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original SPAKE2 paper.** M. Abdalla, D. Pointcheval. Simple Password-Based Encrypted Key Exchange Protocols. Topics in Cryptology – CT-RSA 2005, pp. 191–208, Springer, 2005. [doi:10.1007/978-3-540-30574-3_14](https://doi.org/10.1007/978-3-540-30574-3_14). Presents two simple password-based encrypted key exchange protocols derived from Bellovin and Merritt’s EKE, proved secure in the random oracle model from the computational Diffie–Hellman problem; the masked Diffie–Hellman exchange that RFC 9382 specifies, and that the M / N mask walkthrough steps through, comes from this paper.
 - **SPAKE2 specification.** W. Ladd. SPAKE2, a Password-Authenticated Key Exchange. RFC 9382, 2023. [doi:10.17487/RFC9382](https://doi.org/10.17487/RFC9382). The symmetric password-authenticated key-exchange specification.
 - **SPAKE2+ comparison.** T. Taubert, C. A. Wood. SPAKE2+, an Augmented Password-Authenticated Key Exchange (PAKE) Protocol. RFC 9383, 2023. [doi:10.17487/RFC9383](https://doi.org/10.17487/RFC9383). The separate augmented construction for comparison with SPAKE2.
+- **Origin of the augmented PAKE.** S. M. Bellovin, M. Merritt. Augmented Encrypted Key Exchange: A Password-Based Protocol Secure Against Dictionary Attacks and Password File Compromise. 1st ACM Conference on Computer and Communications Security (CCS ’93), pp. 244–250, ACM, 1993. [doi:10.1145/168588.168618](https://doi.org/10.1145/168588.168618). Changes EKE so the host no longer stores the cleartext password: whoever steals the password file can pose as the host to the user and run dictionary attacks, but cannot log in as the user. The stolen-database exhibit and the Challenge show the same split: a stolen SPAKE2 record logs in as the user at once, a stolen SPAKE2+ record only after a dictionary search finds the password.
+- **Offline guessing of real passwords.** J. Bonneau. The Science of Guessing: Analyzing an Anonymized Corpus of 70 Million Passwords. 2012 IEEE Symposium on Security and Privacy, pp. 538–552, IEEE, 2012. [doi:10.1109/sp.2012.49](https://doi.org/10.1109/sp.2012.49). Measures the guessing difficulty of almost 70 million Yahoo! passwords and estimates about 20 bits of security against an optimal offline dictionary attack, the attack a stolen SPAKE2+ record allows; the stolen-database exhibit runs it with a short list of common passwords, and the Challenge with 64 equally likely ones rather than real users’ choices.
 - **HKDF for PAKE key derivation.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). RFC 5869 defines HKDF. SPAKE2 uses it to derive confirmation keys. SPAKE2+ uses it to derive separate confirmation and shared keys. RFC 9382 §4 and RFC 9383 §3.4 define the respective key schedules.
 - **HMAC authentication construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The HMAC construction used with SHA-256 for the key-confirmation and password-derivation components. The selected PAKE profile, not the historical hash examples in this RFC, determines the actual hash choice.
 - **P-256 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). The authoritative P-256 parameter reference for the group shared by both PAKE examples. RFC 9382 and RFC 9383 separately specify the protocol roles and the M/N masking points.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and this list share `src/reading.json`, and Related demos below comes from `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/)
+- [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/)
+- [Point Arithmetic](https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/)
+- [Curve Lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/)
+
+<!-- END GENERATED RELATED DEMOS -->

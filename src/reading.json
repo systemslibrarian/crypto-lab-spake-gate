@@ -1,5 +1,13 @@
 [
   {
+    "label": "Original SPAKE2 paper",
+    "citation": "M. Abdalla, D. Pointcheval. Simple Password-Based Encrypted Key Exchange Protocols. Topics in Cryptology – CT-RSA 2005, pp. 191–208, Springer, 2005.",
+    "doi": "10.1007/978-3-540-30574-3_14",
+    "catalogId": "CL15144",
+    "checkedUtc": "2026-12-23",
+    "note": "Presents two simple password-based encrypted key exchange protocols derived from Bellovin and Merritt’s EKE, proved secure in the random oracle model from the computational Diffie–Hellman problem; the masked Diffie–Hellman exchange that RFC 9382 specifies, and that the M / N mask walkthrough steps through, comes from this paper."
+  },
+  {
     "citation": "W. Ladd. SPAKE2, a Password-Authenticated Key Exchange. RFC 9382, 2023.",
     "doi": "10.17487/RFC9382",
     "catalogId": null,
@@ -14,6 +22,22 @@
     "checkedUtc": "2026-12-21",
     "label": "SPAKE2+ comparison",
     "note": "The separate augmented construction for comparison with SPAKE2."
+  },
+  {
+    "label": "Origin of the augmented PAKE",
+    "citation": "S. M. Bellovin, M. Merritt. Augmented Encrypted Key Exchange: A Password-Based Protocol Secure Against Dictionary Attacks and Password File Compromise. 1st ACM Conference on Computer and Communications Security (CCS ’93), pp. 244–250, ACM, 1993.",
+    "doi": "10.1145/168588.168618",
+    "catalogId": "CL10308",
+    "checkedUtc": "2026-12-23",
+    "note": "Changes EKE so the host no longer stores the cleartext password: whoever steals the password file can pose as the host to the user and run dictionary attacks, but cannot log in as the user. The stolen-database exhibit and the Challenge show the same split: a stolen SPAKE2 record logs in as the user at once, a stolen SPAKE2+ record only after a dictionary search finds the password."
+  },
+  {
+    "label": "Offline guessing of real passwords",
+    "citation": "J. Bonneau. The Science of Guessing: Analyzing an Anonymized Corpus of 70 Million Passwords. 2012 IEEE Symposium on Security and Privacy, pp. 538–552, IEEE, 2012.",
+    "doi": "10.1109/sp.2012.49",
+    "catalogId": "CL18470",
+    "checkedUtc": "2026-12-23",
+    "note": "Measures the guessing difficulty of almost 70 million Yahoo! passwords and estimates about 20 bits of security against an optimal offline dictionary attack, the attack a stolen SPAKE2+ record allows; the stolen-database exhibit runs it with a short list of common passwords, and the Challenge with 64 equally likely ones rather than real users’ choices."
   },
   {
     "label": "HKDF for PAKE key derivation",

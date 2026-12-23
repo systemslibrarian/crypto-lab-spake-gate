@@ -96,6 +96,56 @@
       "errataSource": "https://csrc.nist.gov/pubs/sp/800/186/final",
       "catalogRowAtCheck": 44026,
       "catalogIdentityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred."
+    },
+    {
+      "doi": "10.1007/978-3-540-30574-3_14",
+      "title": "Simple Password-Based Encrypted Key Exchange Protocols",
+      "authors": [
+        "Michel Abdalla",
+        "David Pointcheval"
+      ],
+      "year": 2005,
+      "venue": "Topics in Cryptology \u2013 CT-RSA 2005",
+      "publisher": "Springer",
+      "pages": "191-208",
+      "catalogId": "CL15144",
+      "citation": "M. Abdalla, D. Pointcheval. Simple Password-Based Encrypted Key Exchange Protocols. Topics in Cryptology \u2013 CT-RSA 2005, pp. 191\u2013208, Springer, 2005.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-30574-3_14",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this DOI; the note's account of the two protocols was checked against the abstract of the same paper in OpenAlex work W2182441368 (Abdalla and Pointcheval, 2005, no DOI). That abstract does not name SPAKE2; the note's attribution of the RFC 9382 protocol to this paper is the standard one and was not checked against OpenAlex."
+    },
+    {
+      "doi": "10.1145/168588.168618",
+      "title": "Augmented encrypted key exchange: a password-based protocol secure against dictionary attacks and password file compromise",
+      "authors": [
+        "Steven M. Bellovin",
+        "Michael Merritt"
+      ],
+      "year": 1993,
+      "venue": "Proceedings of the 1st ACM Conference on Computer and Communications Security (CCS \u201993)",
+      "publisher": "ACM",
+      "pages": "244-250",
+      "catalogId": "CL10308",
+      "citation": "S. M. Bellovin, M. Merritt. Augmented Encrypted Key Exchange: A Password-Based Protocol Secure Against Dictionary Attacks and Password File Compromise. 1st ACM Conference on Computer and Communications Security (CCS \u201993), pp. 244\u2013250, ACM, 1993.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/168588.168618",
+      "catalogIdentityStatus": "Exact DOI, year and first author matched the Master Catalog row, whose title is the part before the colon of the OpenAlex title. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1109/sp.2012.49",
+      "title": "The Science of Guessing: Analyzing an Anonymized Corpus of 70 Million Passwords",
+      "authors": [
+        "Joseph Bonneau"
+      ],
+      "year": 2012,
+      "venue": "2012 IEEE Symposium on Security and Privacy",
+      "publisher": "IEEE",
+      "pages": "538-552",
+      "catalogId": "CL18470",
+      "citation": "J. Bonneau. The Science of Guessing: Analyzing an Anonymized Corpus of 70 Million Passwords. 2012 IEEE Symposium on Security and Privacy, pp. 538\u2013552, IEEE, 2012.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2012.49",
+      "catalogIdentityStatus": "Exact DOI, title and year matched the Master Catalog row, which lists no authors; OpenAlex gives the single author. The note was checked against the OpenAlex abstract."
     }
   ],
   "catalogSelection": {
@@ -116,7 +166,7 @@
         "catalogRowAtCheck": 43637,
         "catalogReviewStatusAtCheck": "Not reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
-        "selectionReason": "The HKDF construction used by the lab’s key-derivation and confirmation machinery. The SPAKE2 and SPAKE2+ RFCs separately define their different transcript fields and derived-key layouts."
+        "selectionReason": "The HKDF construction used by the lab\u2019s key-derivation and confirmation machinery. The SPAKE2 and SPAKE2+ RFCs separately define their different transcript fields and derived-key layouts."
       },
       {
         "doi": "10.17487/RFC2104",
