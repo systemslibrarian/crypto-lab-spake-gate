@@ -312,3 +312,41 @@ test('an unavailable first mask sample leaves the lesson usable', async ({ page 
   await expect(mask.locator('.k-compare')).toBeEmpty()
   expect(errors).toEqual([])
 })
+
+test('mask point copying announces the current keyboard request across steps', async ({ page }) => {
+  await page.addInitScript(() => {
+    let count = 0
+    let finish: (() => void) | undefined
+    window.addEventListener('finish-point-copy', () => finish?.())
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async () => {
+        count++
+        if (count === 1) throw new DOMException('Denied', 'NotAllowedError')
+        if (count === 2) await new Promise<void>(resolve => { finish = resolve })
+      } },
+    })
+  })
+  await page.goto('./#mask')
+  const mask = page.locator('#mask')
+  const status = mask.getByRole('status', { name: 'Point copy' })
+  const currentPoint = mask.locator('.hex-rows button').first()
+  await currentPoint.press('Enter')
+  await expect(status).toContainText('copy unavailable')
+  await expect(currentPoint).toBeFocused()
+  await currentPoint.press('Enter')
+  await expect(currentPoint).toHaveAttribute('aria-disabled', 'true')
+  const next = mask.getByRole('button', { name: /Next/ })
+  await next.press('Enter')
+  await expect(status).toBeEmpty()
+  await currentPoint.press('Enter')
+  await expect(status).toContainText('A copy is in progress')
+  await page.evaluate(() => window.dispatchEvent(new Event('finish-point-copy')))
+  await expect(status).toHaveText('Ready to copy a value from the current sample.')
+  await currentPoint.press('Enter')
+  await expect(status).toContainText('copied')
+  await expect(currentPoint).toBeFocused()
+  const { violations } = await new AxeBuilder({ page }).include('#mask')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  expect(violations).toEqual([])
+})

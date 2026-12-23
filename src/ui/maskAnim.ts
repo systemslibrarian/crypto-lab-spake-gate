@@ -178,8 +178,12 @@ export function buildMaskAnimation(): HTMLElement {
   })
 
   const sampleStatus = el('p', { class: 'scope-note', role: 'status', 'aria-live': 'polite' })
+  const copyStatus = el('p', {
+    class: 'sr-only', role: 'status', 'aria-label': 'Point copy', 'aria-atomic': 'true',
+  })
 
   function render(): void {
+    copyStatus.textContent = ''
     svg.textContent = ''
     svg.setAttribute('aria-hidden', String(run === null))
     restart.disabled = run === null
@@ -265,7 +269,7 @@ export function buildMaskAnimation(): HTMLElement {
           class: 'observer-text',
           text: 'Public share shown at this step:',
         }),
-        hexChip(bytesToHex(encodePoint(run.pA)), 'pA on the wire'),
+        hexChip(bytesToHex(encodePoint(run.pA)), 'pA on the wire', copyStatus),
         el('p', {
           class: 'observer-note',
           text: 'The scalar x, the mask scalar w and the password are absent from this message. The full exchange also sends Bob’s share and confirmation messages.',
@@ -288,7 +292,7 @@ export function buildMaskAnimation(): HTMLElement {
       hexRows.append(
         el('div', { class: 'hex-row' }, [
           el('span', { class: 'hex-label', text: label }),
-          hexChip(hex, label),
+          hexChip(hex, label, copyStatus),
         ]),
       )
     }
@@ -302,11 +306,11 @@ export function buildMaskAnimation(): HTMLElement {
       kCompare.append(
         el('div', { class: 'k-row' }, [
           el('span', { class: 'k-side', text: 'Alice’s K' }),
-          hexChip(alice, 'Alice K'),
+          hexChip(alice, 'Alice K', copyStatus),
         ]),
         el('div', { class: 'k-row' }, [
           el('span', { class: 'k-side', text: 'Bob’s K' }),
-          hexChip(bob, 'Bob K'),
+          hexChip(bob, 'Bob K', copyStatus),
         ]),
         el('div', { class: `k-verdict ${match ? 'ok' : 'bad'}` }, [
           el('span', { class: 'k-icon', 'aria-hidden': 'true', text: match ? '✓' : '✗' }),
@@ -377,6 +381,7 @@ export function buildMaskAnimation(): HTMLElement {
     ]),
     stepStatus,
     sampleStatus,
+    copyStatus,
   ])
 
   createSample()
