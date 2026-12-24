@@ -94,6 +94,7 @@ const mask = section(
   'The M / N mask, stepped',
   'Step through how SPAKE2 masks a Diffie–Hellman share with a password-derived point and how the peer removes that mask locally.',
 )
+mask.root.tabIndex = -1
 mask.body.append(buildMaskAnimation())
 
 const constants = section(
@@ -101,6 +102,7 @@ const constants = section(
   'Why M and N are nothing-up-my-sleeve',
   'The mask uses two fixed public points. Compare their origin, what the page validates, and how the two protocol profiles use them.',
 )
+constants.root.tabIndex = -1
 constants.body.append(buildConstantsPanel())
 
 const compromise = section(
@@ -122,6 +124,7 @@ const matter = section(
   'Where SPAKE2+ appears in Matter commissioning',
   'Matter’s PASE step uses the setup passcode carried in an onboarding code.',
 )
+matter.root.tabIndex = -1
 matter.body.append(buildMatterPanel())
 
 const main = el('main', { class: 'content' }, [
