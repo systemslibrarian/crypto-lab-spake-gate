@@ -100,7 +100,7 @@ export function buildKatPanel(): HTMLElement {
     }),
     el('p', {
       class: 'kat-note',
-      text: 'These four run every page load. The full suite is 46 tests under `npm test` and in CI before deploy: 10 known-answer tests (all 4 RFC 9382 vectors, the RFC 9383 SPAKE2+ vector and the M/N constant check), 8 attack tests, 9 primitive-compatibility controls, 3 library-audit checks, 1 check that these counts are the real ones, and 15 Challenge tests. The same command also runs 14 tests for the Python kit.',
+      text: 'These four run every page load. The full suite is 46 tests under `npm test` and in CI before deploy: 10 known-answer tests (all 4 RFC 9382 vectors, the RFC 9383 SPAKE2+ vector and the M/N constant check), 8 attack tests, 9 primitive-compatibility controls, 3 library-audit checks, 1 check that these counts are the real ones, and 15 Challenge tests. The same command also runs 21 tests for the Python kit.',
     }),
   ])
 

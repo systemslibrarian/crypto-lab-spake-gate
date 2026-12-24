@@ -54,9 +54,9 @@ your 32 bytes, and the SPAKE2+ server with your password.
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
 
-The kit runs your program and the game together on your own computer. So it cannot stop a program that
-changes the game's own code. Such a win shows nothing about the two records. On the page, the two servers
-run outside your Python program, so test your finished program there too.
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
 
 ## What is in the kit
 
@@ -65,6 +65,7 @@ run outside your Python program, so test your finished program there too.
 - `oracle.py`: the two registrations, the theft and the rules of the game.
 - `wordlist.txt`: the list of 64 passwords.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: SPAKE2 and SPAKE2+ in plain Python, and small helper functions. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.

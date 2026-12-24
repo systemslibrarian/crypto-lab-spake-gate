@@ -41,12 +41,14 @@ it('the page note and the README agree, and each total is the sum of its parts',
   expect(noteTotal, 'the note states a total').toBeGreaterThan(0);
   expect(noteTotal, 'the note total is the sum of the parts it lists').toBe(sum);
 
-  // The Challenge count is the number of tests in its file, and the kit count the number in its file.
+  // The Challenge count is the number of tests in its file, and the kit count the number in its two files.
   const count = (path: string, start: RegExp): number =>
     [...readFileSync(new URL(path, import.meta.url), 'utf8').matchAll(start)].length;
   expect(Number(parts.challenge)).toBe(count('../challenge/stolen-records.test.ts', /^  it\(/gm));
   const kit = /(\d+) tests for the Python kit/.exec(note!)?.[1];
-  expect(Number(kit)).toBe(count('../../python/tests/test_kit.py', /^    def test_/gm));
+  const kitTests = ['test_kit.py', 'test_separate_process.py'].map((name) => count(`../../python/tests/${name}`, /^    def test_/gm));
+  expect(Math.min(...kitTests)).toBeGreaterThan(0);
+  expect(Number(kit)).toBe(kitTests[0] + kitTests[1]);
   expect(readme).toContain(`**${parts.challenge} Challenge tests**`);
   expect(readme).toContain(`**${kit} tests for the Python kit**`);
 
