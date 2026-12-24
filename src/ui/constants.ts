@@ -13,6 +13,9 @@ import {
 } from '../spake/group.ts'
 
 export function buildConstantsPanel(): HTMLElement {
+  const copyStatus = el('p', {
+    class: 'sr-only', role: 'status', 'aria-label': 'Point encoding copy', 'aria-atomic': 'true',
+  })
   const row = (
     name: string,
     seed: string,
@@ -27,15 +30,16 @@ export function buildConstantsPanel(): HTMLElement {
       ]),
       el('div', { class: 'const-field' }, [
         el('span', { class: 'const-label', text: 'RFC compressed point loaded and curve-checked by this demo' }),
-        hexChip(compressed, `${name} compressed`),
+        hexChip(compressed, `${name} compressed`, copyStatus),
       ]),
       el('div', { class: 'const-field' }, [
         el('span', { class: 'const-label', text: 'Uncompressed encoding used in SPAKE2+ TT' }),
-        hexChip(uncompressed, `${name} uncompressed`),
+        hexChip(uncompressed, `${name} uncompressed`, copyStatus),
       ]),
     ])
 
   return el('div', { class: 'constants' }, [
+    copyStatus,
     el('div', { class: 'const-grid' }, [
       row('M', M_SEED, M_COMPRESSED, bytesToHex(encodePoint(M))),
       row('N', N_SEED, N_COMPRESSED, bytesToHex(encodePoint(N))),
