@@ -46,7 +46,7 @@ before treating the exchange as complete. The panel computes group elements for 
 
 **https://systemslibrarian.github.io/crypto-lab-spake-gate/**
 
-Type a password, steal both databases, and run the offline attack. Everything runs client-side; nothing is stored or transmitted.
+The honest exchange runs in your browser. The entered password and derived values stay in the page’s memory. The site saves its theme preference in browser storage. Using a Copy button writes the selected value to your system clipboard.
 
 ## Challenge: Log In With Two Stolen Records
 
