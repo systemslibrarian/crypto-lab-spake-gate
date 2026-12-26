@@ -2,7 +2,7 @@
 
 **SPAKE2 (RFC 9382) & SPAKE2+ (RFC 9383) over P-256 — a balanced and an augmented PAKE on the same password, side by side, so you can see exactly what each server keeps and what an attacker gets when the database leaks.**
 
-A browser teaching demo in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite. Real crypto, no backend, everything in memory.
+A browser teaching demo in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite. The honest exchanges run in the browser without a backend and keep their values in page memory. The page saves a dark-theme value in browser storage. A successful copy places the selected value on your clipboard.
 
 ## What It Is
 
