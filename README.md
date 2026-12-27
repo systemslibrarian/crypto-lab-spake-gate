@@ -127,8 +127,8 @@ Requires Node 20.19+; CI uses Node 24. The kit tests need Python 3.10+. The a11y
   - **15 Challenge tests** (`src/challenge/stolen-records.test.ts`): the values in `python/fixtures/stolen-records.json`, each win condition on its own, new users in every game, the limits, and every text that a student can read after a game.
 - **21 tests for the Python kit** (`python/tests/`), which has its own separate Python version of both protocols. It reproduces RFC 9382 Appendix B (first example), RFC 9383 Appendix C and the same fixture. The registration values in the fixture were computed with OpenSSL.
 - **50 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes the production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
-- **34 browser tests**, 14 of them for the Challenge. They run real Python in the page.
-- **Accessibility gate:** `@axe-core/playwright` scans the production build for zero WCAG 2.1 A/AA violations in **both** themes; the GitHub Pages deploy is blocked if it fails.
+- **40 browser tests**, 14 of them for the Challenge. They run real Python in the page.
+- **Accessibility gate:** `@axe-core/playwright` scans the production build for zero WCAG 2.1 A/AA violations in the dark theme, at desktop width and at 380px; the GitHub Pages deploy is blocked if it fails.
 
 ---
 
